@@ -66,7 +66,7 @@ export function FolderPicker({ shortcuts, relocate }: { shortcuts: Shortcut[]; r
       </div>
 
       {listing && (
-        <div className="space-y-3 rounded-md border p-3">
+        <div className="space-y-3 rounded-item border p-3">
           <div className="flex flex-wrap items-center gap-2 text-sm">
             {listing.parent && (
               <Button variant="ghost" size="sm" onClick={() => open(listing.parent!)} disabled={pending}>
@@ -107,7 +107,7 @@ export function FolderPicker({ shortcuts, relocate }: { shortcuts: Shortcut[]; r
           )}
 
           {listing.canCreateHere && !relocate && (
-            <div className="space-y-2 rounded-md bg-muted/50 p-2">
+            <div className="space-y-2 rounded-item bg-muted/50 p-2">
               <div className="flex flex-wrap items-center gap-2">
                 <FolderPlus className="size-4 text-muted-foreground" />
                 <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="새 폴더 이름" className="h-8 max-w-xs" />
@@ -141,7 +141,7 @@ export function FolderPicker({ shortcuts, relocate }: { shortcuts: Shortcut[]; r
           <ul className="max-h-80 overflow-y-auto text-sm">
             {listing.dirs.map((d) => (
               <li key={d.path}>
-                <button type="button" onClick={() => open(d.path)} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-muted" disabled={pending}>
+                <button type="button" onClick={() => open(d.path)} className="flex w-full items-center gap-2 rounded-item px-2 py-1.5 text-left hover:bg-muted" disabled={pending}>
                   <Folder className="size-4 shrink-0 text-muted-foreground" />
                   <span className="truncate">{d.name}</span>
                   <ChevronRight className="ml-auto size-4 text-muted-foreground" />

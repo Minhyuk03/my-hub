@@ -12,7 +12,6 @@ export const NAV = [
   { href: "/graph", label: "Graph", title: "그래프" },
   { href: "/projects", label: "PARA", title: "PARA · 프로젝트" },
   { href: "/chat", label: "AI Chat", title: "AI 채팅" },
-  { href: "/ai-code", label: "AI Code", title: "AI 코드" },
 ];
 
 /** 포트폴리오 디자인의 메뉴 줄: 왼쪽 로고(이름), 가운데 메뉴, 오른쪽 검색·테마·설정 */
@@ -35,7 +34,7 @@ export function AppHeader({ brand }: { brand: string }) {
             href="/settings"
             aria-label="설정 · 동기화 상태 · AI 정리"
             title="설정 · 동기화 상태 · AI 정리"
-            className="-mr-2 flex size-8 items-center justify-center rounded-sm opacity-70 hover:bg-current/10 hover:opacity-100"
+            className="-mr-2 flex size-8 items-center justify-center rounded-full opacity-70 hover:bg-current/10 hover:opacity-100"
           >
             <Settings className="size-4" />
           </Link>

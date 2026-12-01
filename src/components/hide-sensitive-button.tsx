@@ -9,7 +9,7 @@ export function HideSensitiveButton({ kind, id }: { kind: "folder" | "item"; id:
     <form action={hideSensitiveAction.bind(null, kind, id)}>
       <button
         type="submit"
-        className="rounded-full border px-3 py-1 text-xs text-muted-foreground hover:border-destructive hover:text-destructive"
+        className="glass-btn rounded-full border px-3 py-1 text-xs text-muted-foreground hover:border-destructive hover:text-destructive"
         title={`${what}을(를) 허브의 목록·검색·그래프·AI 어디에도 보이지 않게 합니다`}
         onClick={(e) => {
           if (

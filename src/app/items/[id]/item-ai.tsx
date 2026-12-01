@@ -26,7 +26,7 @@ export function ItemAi({ itemId, emoji }: { itemId: number; emoji: Record<string
   if (!p && !manual.length && !simRows.length) return null;
 
   return (
-    <div className="space-y-2 rounded-lg border p-3 text-sm">
+    <div className="space-y-2 rounded-panel border p-3 text-sm">
       {p?.summary && sug?.status !== "rejected" && (
         <p>
           <span className="mr-1 text-xs text-muted-foreground">AI 요약</span>
@@ -38,7 +38,7 @@ export function ItemAi({ itemId, emoji }: { itemId: number; emoji: Record<string
           <span className="text-xs text-muted-foreground">붙인 태그</span>
           {manual.map((m) => (
             <form key={m.name} action={removeTag.bind(null, itemId, m.name)} className="inline-flex">
-              <button type="submit" className="rounded-full border px-2 py-0.5 text-xs hover:bg-muted" title={`${m.origin === "ai" ? "AI 제안으로 붙인" : "직접 붙인"} 태그 — 눌러서 빼기`}>
+              <button type="submit" className="glass-btn rounded-full border px-2 py-0.5 text-xs" title={`${m.origin === "ai" ? "AI 제안으로 붙인" : "직접 붙인"} 태그 — 눌러서 빼기`}>
                 {emoji[m.name.split("/")[0]] ? `${emoji[m.name.split("/")[0]]} ` : ""}#{m.name} ✕
               </button>
             </form>

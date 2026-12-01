@@ -15,6 +15,7 @@ import { markForeground } from "@/server/ai/foreground";
 import { CategoryFilter } from "@/components/category-filter";
 import { Ollama, realOllama } from "@/server/ai/ollama";
 import { getSettings } from "@/server/settings";
+import { originalLink } from "@/server/items/original";
 
 const PAGE = 30;
 
@@ -60,7 +61,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
 
   return (
     // 검색어와 필터를 한 양식으로: 검색어만 고쳐도 필터·검색 방식이 그대로 유지된다
-    <form action="/search" className="grid gap-x-6 gap-y-3 md:grid-cols-[220px_1fr]">
+    <form action="/search" className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-[220px_minmax(0,1fr)]">
       <div className="md:col-start-2 md:row-start-1">
         <Input name="q" defaultValue={q} placeholder="검색어를 입력하세요" />
         <input type="hidden" name="mode" value={mode} />
@@ -78,7 +79,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
         <CategoryFilter />
         <fieldset className="space-y-1">
           <legend className="mb-1 font-medium">수정 날짜</legend>
-          <select name="date" defaultValue={p.get("date") ?? ""} className="w-full rounded-md border bg-background px-2 py-1">
+          <select name="date" defaultValue={p.get("date") ?? ""} className="w-full rounded-full glass-btn border px-3 py-1">
             <option value="">전체</option>
             {Object.entries(DATE_RANGES).map(([k, v]) => (
               <option key={k} value={k}>
@@ -90,7 +91,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
         {projectRows.length > 0 && (
           <fieldset className="space-y-1">
             <legend className="mb-1 font-medium">프로젝트</legend>
-            <select name="project" defaultValue={p.get("project") ?? ""} className="w-full rounded-md border bg-background px-2 py-1">
+            <select name="project" defaultValue={p.get("project") ?? ""} className="w-full rounded-full glass-btn border px-3 py-1">
               <option value="">전체</option>
               {projectRows.map((pr) => (
                 <option key={pr.id} value={pr.id}>
@@ -103,7 +104,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
         {tags.length > 0 && (
           <fieldset className="space-y-1">
             <legend className="mb-1 font-medium">태그</legend>
-            <select name="tag" defaultValue={p.get("tag") ?? ""} className="w-full rounded-md border bg-background px-2 py-1">
+            <select name="tag" defaultValue={p.get("tag") ?? ""} className="w-full rounded-full glass-btn border px-3 py-1">
               <option value="">전체</option>
               {tags.map((t) => (
                 <option key={t.name} value={t.name}>
@@ -130,7 +131,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
             <Link
               key={m}
               href={modeHref(m)}
-              className={`rounded-full border px-2 py-0.5 ${mode === m ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"} ${!hasVectors && m !== "keyword" ? "pointer-events-none opacity-40" : ""}`}
+              className={`rounded-full border px-2 py-0.5 ${mode === m ? "glass-btn-primary" : "glass-btn text-muted-foreground"} ${!hasVectors && m !== "keyword" ? "pointer-events-none opacity-40" : ""}`}
             >
               {label}
             </Link>
@@ -150,9 +151,9 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
             </p>
             <div className="divide-y">
               {r.hits.map((h) => (
-                <ItemRow key={h.id} item={h}>
+                <ItemRow key={h.id} item={h} open={originalLink(h)}>
                   {"similarity" in h && typeof h.similarity === "number" && !h.highlights.length && (
-                    <span className="ml-6 rounded bg-muted px-1.5 text-[10px] text-muted-foreground">뜻이 비슷함 {Math.round(h.similarity * 100)}%</span>
+                    <span className="ml-6 rounded-full bg-muted px-1.5 text-[10px] text-muted-foreground">뜻이 비슷함 {Math.round(h.similarity * 100)}%</span>
                   )}
                   {h.snippet && (
                     <p className="line-clamp-2 pl-6 text-sm">

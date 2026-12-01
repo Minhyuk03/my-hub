@@ -19,11 +19,10 @@ import { retrieve, type Strategy } from "./retrieve";
 /** 중지한 답 끝에 붙는 표시 */
 export const STOPPED = "_(중지함)_";
 
-export type QuickAction = "summary" | "status" | "todo";
+export type QuickAction = "summary" | "status";
 export const QUICK_ACTIONS: Record<QuickAction, { label: string; question: string }> = {
   summary: { label: "요약", question: "이 자료들의 핵심 내용을 요약해 주세요." },
   status: { label: "프로젝트 현황 정리", question: "이 자료들을 바탕으로 프로젝트의 현재 진행 상황, 최근 한 일, 남은 과제, 문제점을 정리해 주세요." },
-  todo: { label: "할 일 뽑기", question: "이 자료들에서 해야 할 일(할 일, TODO, 마감, 담당)을 목록으로 뽑아 주세요." },
 };
 
 export type AskInput = { threadId?: number; scope: ChatScope; question: string; provider: ChatProvider; model?: string; action?: QuickAction };

@@ -29,7 +29,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         over
           ? "border-b border-transparent bg-transparent text-white"
           : // 첫 화면은 뒤의 사진이 비치게 반투명, 다른 화면은 거의 불투명
-            `border-b text-foreground backdrop-blur-md ${home ? "bg-background/70" : "bg-background/95"}`
+            `glass-float border-b border-[var(--glass-edge)] text-foreground ${home ? "bg-background/70" : "bg-background/90"}`
       }`}
     >
       {children}
