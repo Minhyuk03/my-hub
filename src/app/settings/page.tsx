@@ -16,8 +16,9 @@ import { saveSensitiveWords, unhideSensitiveAction } from "./sensitive-actions";
 import { PolicyToggle } from "@/components/policy-toggle";
 import { denyList } from "@/server/chat/policy";
 import { hasKey } from "@/server/chat/llm";
+import { externalCountToday } from "@/server/chat/gateway";
 import { saveChatSettings } from "./chat-actions";
-import { saveTagAliases } from "./tag-actions";
+import { saveFolderGroups, saveTagAliases } from "./tag-actions";
 import { aliasLines } from "@/server/tags";
 import { connectCalendar, disconnectCalendar, refreshCalendar, saveCalendarHidden } from "./calendar-actions";
 import type { CalendarSnapshot } from "@/server/calendar";
@@ -83,7 +84,7 @@ function Connector({ id, name, on, state, desc, children }: { id: string; name: 
   );
 }
 
-const area = "w-full rounded-item border bg-background p-2 font-mono text-xs";
+const area = "w-full rounded-item field border p-2 font-mono text-xs";
 
 /** 연결 방법 단계 안내. 연결이 안 되어 있거나 끊겼으면 펼쳐 둔다 */
 function HowTo({ title, open, children }: { title: string; open: boolean; children: React.ReactNode }) {
@@ -162,6 +163,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
     ...(local ? [["access", "Access", "외부 접속"]] : []),
     ["connect", "Connect", "연결 서비스"],
     ["tags", "Tags", "태그 합치기"],
+    ["folder-groups", "Groups", "폴더 묶기"],
     ["calendar", "Calendar", "일정"],
     ["chat", "AI Chat", "AI 채팅"],
     ["portfolio", "Portfolio", "첫 화면"],
@@ -509,6 +511,31 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
             </form>
           </Section>
 
+          <Section
+            id="folder-groups"
+            label="Groups"
+            title="폴더 묶기"
+            desc={
+              <>
+                같은 폴더 안에서 이름이 같은 말로 시작하는 폴더가 둘 이상이면 허브 화면에서 하나로 묶어 보여 줍니다. 원본(Notion·iCloud 등)은 바꾸지 않습니다. 한 줄에 &ldquo;앞말 = 묶음 이름&rdquo;
+                (대소문자 구분 없음).
+              </>
+            }
+          >
+            <form action={saveFolderGroups} className="space-y-2">
+              <textarea
+                name="groups"
+                rows={Math.min(10, Math.max(3, Object.keys(s.folderGroups).length + 1))}
+                defaultValue={aliasLines(s.folderGroups)}
+                placeholder={"RISE = RISE 사업단"}
+                className={area}
+              />
+              <Button type="submit" size="sm">
+                저장
+              </Button>
+            </form>
+          </Section>
+
           <Section id="calendar" label="Calendar" title="일정 (Mac 캘린더 앱)" desc="Mac 캘린더 앱에 보이는 일정(iCloud·Google 등 연결된 캘린더 포함)을 허브에 보여 줍니다. 읽기만 하고, 검색 색인·AI 에는 넣지 않습니다.">
             {!s.calendarEnabled ? (
               <form action={connectCalendar} className="space-y-2">
@@ -620,6 +647,16 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
                 </Button>
               </div>
             </form>
+            {/* 외부 전송 내역: AI 채팅 화면에서 옮겨 왔다 */}
+            <Link href="/settings/external-log" className="glass-btn flex items-center justify-between gap-3 rounded-item border px-4 py-3">
+              <span>
+                외부 전송 내역
+                <span className="block text-xs text-muted-foreground">Claude·ChatGPT 로 보낸 요청마다 어떤 문서·조각을 보냈는지</span>
+              </span>
+              <span className="shrink-0 text-xs text-muted-foreground">
+                오늘 {externalCountToday(db)} / {s.chatDailyExternalLimit}회 →
+              </span>
+            </Link>
             <div className="space-y-2 border-t pt-4">
               <p>🔒 외부 AI 전송 금지 목록</p>
               <p className="text-xs text-muted-foreground">소스(위 목록)·폴더·프로젝트·항목 화면의 🔒 버튼으로 지정합니다. 여러 곳에 걸리면 하나라도 금지면 금지이고, 로컬 AI 에는 쓸 수 있습니다.</p>

@@ -37,7 +37,7 @@ export function ItemProjects({
       ))}
       {others.length > 0 && (
         <form action={add} className="flex items-center gap-1">
-          <select name="project" className="h-7 rounded-full border bg-background px-2 text-xs" defaultValue="">
+          <select name="project" className="h-7 rounded-full glass-btn border px-2 text-xs" defaultValue="">
             <option value="" disabled>
               프로젝트에 추가…
             </option>

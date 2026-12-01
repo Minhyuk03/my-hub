@@ -49,7 +49,7 @@ export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
   ];
   const providers = s.externalAiEnabled ? all : all.filter((p) => p.id === "local");
 
-  // 대화 목록: 최근 5개는 바로, 나머지는 펼쳐서 (넓은 화면은 왼쪽, 좁은 화면은 질문 칸 아래)
+  // 대화 목록: 최근 5개는 바로, 나머지는 펼쳐서 (넓은 화면은 왼쪽, 좁은 화면은 대화 위)
   const row = (t: (typeof threads)[number]) => (
     <li key={t.id}>
       <Link href={`/chat?t=${t.id}`} className={`flex items-baseline gap-2 rounded-item border px-3 py-2 ${t.id === tid ? "glass-btn font-medium" : "border-transparent hover:bg-[var(--glass-btn)]"}`} title={t.title}>
@@ -81,9 +81,6 @@ export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
           <ul className="mt-1 max-h-[50vh] space-y-0.5 overflow-y-auto">{older.map(row)}</ul>
         </details>
       )}
-      <Link href="/chat/log" className="block px-3 text-sm text-muted-foreground hover:text-foreground">
-        외부 전송 내역 →
-      </Link>
     </div>
   );
 

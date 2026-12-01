@@ -34,7 +34,7 @@ function EmojiPicker({ tag, current, onDone }: { tag: string; current?: string; 
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="직접 입력 (⌃⌘Space)"
-          className="h-7 w-full rounded-full border bg-background px-3 text-sm"
+          className="h-7 w-full rounded-full field border px-3 text-sm"
           maxLength={16}
         />
         <Button size="sm" className="h-7" onClick={() => save(value)} disabled={pending}>
@@ -172,7 +172,7 @@ export function GraphClient({ tags, projects }: { tags: TagMain[]; projects: { i
           ))}
           <label className="flex items-center gap-2">
             색 기준
-            <select value={opts.color} onChange={(e) => setOpts((o) => ({ ...o, color: e.target.value as GraphOptionsState["color"] }))} className="h-7 rounded-full border bg-background px-2">
+            <select value={opts.color} onChange={(e) => setOpts((o) => ({ ...o, color: e.target.value as GraphOptionsState["color"] }))} className="h-7 rounded-full glass-btn border px-2">
               <option value="folder">최상위 폴더</option>
               <option value="tag">메인 태그</option>
               <option value="source">소스</option>
@@ -181,7 +181,7 @@ export function GraphClient({ tags, projects }: { tags: TagMain[]; projects: { i
           {projects.length > 0 && (
             <label className="flex items-center gap-2">
               범위
-              <select value={opts.project} onChange={(e) => setOpts((o) => ({ ...o, project: e.target.value }))} className="h-7 max-w-44 rounded-full border bg-background px-2">
+              <select value={opts.project} onChange={(e) => setOpts((o) => ({ ...o, project: e.target.value }))} className="h-7 max-w-44 rounded-full glass-btn border px-2">
                 <option value="">전체</option>
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>

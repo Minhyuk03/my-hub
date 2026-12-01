@@ -65,7 +65,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
       <div className="space-y-3 rounded-panel border p-4">
         <p className="text-sm text-muted-foreground">{PARA_TABS.find(([k]) => k === tab)![2]}</p>
         <form action={createProjectAction} className="flex gap-2">
-          <select name="kind" defaultValue={tab === "archive" ? "project" : tab} className="h-9 shrink-0 rounded-full border bg-background px-3 text-sm">
+          <select name="kind" defaultValue={tab === "archive" ? "project" : tab} className="h-9 shrink-0 rounded-full glass-btn border px-3 text-sm">
             {Object.entries(PROJECT_KIND_LABEL).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -117,51 +117,6 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
         </Card>
       )}
 
-      {suggestions.length > 0 && tab !== "archive" && (
-        <Card>
-          <CardHeader>
-            <CardTitle>같은 프로젝트로 묶을까요?</CardTitle>
-            <CardDescription>서로 다른 곳에 이름이 비슷한 폴더가 있습니다. 수락해야만 연결되고, 거절한 제안은 다시 보이지 않습니다.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {suggestions.slice(0, 20).map((s) => (
-              <div key={s.id} className="space-y-2 rounded-item border p-3 text-sm">
-                <p className="text-muted-foreground">{s.reason}</p>
-                <ul className="space-y-1">
-                  {s.folders.map((f) => (
-                    <li key={f!.id} className="flex items-center gap-2">
-                      <SourceIcon kind={f!.sourceKind} />
-                      <span className="truncate">{shortPath(f!.path)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap items-center gap-2">
-                  <form action={acceptSuggestionAction.bind(null, s.id)} className="flex flex-wrap items-center gap-2">
-                    {s.projectName ? (
-                      <Button type="submit" size="sm">
-                        &lsquo;{s.projectName}&rsquo;에 추가
-                      </Button>
-                    ) : (
-                      <>
-                        <Input name="name" defaultValue={s.suggestedName} className="h-8 w-48" />
-                        <Button type="submit" size="sm">
-                          프로젝트로 묶기
-                        </Button>
-                      </>
-                    )}
-                  </form>
-                  <form action={rejectSuggestionAction.bind(null, s.id)}>
-                    <Button type="submit" size="sm" variant="ghost">
-                      거절
-                    </Button>
-                  </form>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      )}
-
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {!list.length && <p className="text-sm text-muted-foreground">아직 없습니다. 위에서 만들거나, 제안을 수락하거나, Obsidian 에서 가져오세요.</p>}
         {list.map((p) => (
@@ -185,6 +140,52 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
           </Link>
         ))}
       </div>
+
+      {/* 묶기 제안: 등록된 프로젝트를 먼저 보고, 그 아래에서 고른다 */}
+      {suggestions.length > 0 && tab !== "archive" && (
+        <Card id="suggestions">
+          <CardHeader>
+            <CardTitle>같은 프로젝트로 묶을까요?</CardTitle>
+            <CardDescription>서로 다른 곳에 이름이 비슷한 폴더가 있습니다. 수락해야만 연결되고, 거절한 제안은 다시 보이지 않습니다.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {suggestions.slice(0, 20).map((s) => (
+              <div key={s.id} className="space-y-2 rounded-item border p-3 text-sm">
+                <p className="text-muted-foreground">{s.reason}</p>
+                <ul className="space-y-1">
+                  {s.folders.map((f) => (
+                    <li key={f!.id} className="flex items-center gap-2">
+                      <SourceIcon kind={f!.sourceKind} />
+                      <span className="truncate">{shortPath(f!.path)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex items-center gap-2">
+                  <form action={acceptSuggestionAction.bind(null, s.id)} className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
+                    {s.projectName ? (
+                      <Button type="submit" size="sm" className="max-w-full min-w-0">
+                        <span className="truncate">&lsquo;{s.projectName}&rsquo;에 추가</span>
+                      </Button>
+                    ) : (
+                      <>
+                        <Input name="name" defaultValue={s.suggestedName} className="h-8 min-w-0 flex-1 sm:w-48 sm:flex-none" />
+                        <Button type="submit" size="sm">
+                          프로젝트로 묶기
+                        </Button>
+                      </>
+                    )}
+                  </form>
+                  <form action={rejectSuggestionAction.bind(null, s.id)}>
+                    <Button type="submit" size="sm" variant="ghost">
+                      거절
+                    </Button>
+                  </form>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       <form action={refreshSuggestionsAction}>
         <Button type="submit" variant="ghost" size="sm">

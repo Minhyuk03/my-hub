@@ -10,7 +10,7 @@ import { saveProfile, uploadProfileImage } from "../actions";
 
 type Row = Record<string, string | number | boolean | null>;
 const inputCls = "h-8";
-const areaCls = "min-h-20 w-full rounded-item border bg-background px-3 py-2 text-sm";
+const areaCls = "min-h-20 w-full rounded-item field border px-3 py-2 text-sm";
 const IMAGE_HINT = "올리기·끌어 놓기, 또는 허브 파일 번호(1234)·/items/1234·https 주소";
 
 type Frame = { label: string; cls: string };
@@ -172,7 +172,7 @@ function Field({ id, def, value, onChange }: { id: string; def: FieldDef; value:
   if (def.type === "multiline") return <textarea id={id} className={areaCls} value={value} placeholder={def.placeholder} onChange={(e) => onChange(e.target.value)} />;
   if (def.type === "stars")
     return (
-      <select id={id} className="h-8 w-full rounded-full border bg-background px-3" value={value || "0"} onChange={(e) => onChange(e.target.value)}>
+      <select id={id} className="h-8 w-full rounded-full glass-btn border px-3" value={value || "0"} onChange={(e) => onChange(e.target.value)}>
         {[5, 4, 3, 2, 1, 0].map((n) => (
           <option key={n} value={n}>
             {n ? "★".repeat(n) + "☆".repeat(5 - n) : "표시 안 함"}
@@ -280,7 +280,7 @@ export function ProfileEditor({ initial, hubProjects }: { initial: Profile; hubP
                         <span className="text-xs text-muted-foreground">허브 프로젝트 연결 (노트·파일·저장소)</span>
                         <select
                           id={`pf-${k}-${i}-project`}
-                          className="h-8 w-full rounded-full border bg-background px-3"
+                          className="h-8 w-full rounded-full glass-btn border px-3"
                           value={r.projectId == null ? "" : String(r.projectId)}
                           onChange={(e) => set("projectId", e.target.value ? Number(e.target.value) : null)}
                         >

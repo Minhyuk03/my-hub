@@ -58,14 +58,14 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
       <form action={saveProjectAction.bind(null, p.id)} className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <Input name="name" defaultValue={p.name} className="h-10 max-w-md text-lg font-semibold" />
-          <select name="kind" defaultValue={p.kind} className="h-10 rounded-full border bg-background px-3 text-sm" title="PARA 종류">
+          <select name="kind" defaultValue={p.kind} className="h-10 rounded-full glass-btn border px-3 text-sm" title="PARA 종류">
             {Object.entries(PROJECT_KIND_LABEL).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
               </option>
             ))}
           </select>
-          <select name="status" defaultValue={p.status} className="h-10 rounded-full border bg-background px-3 text-sm">
+          <select name="status" defaultValue={p.status} className="h-10 rounded-full glass-btn border px-3 text-sm">
             {Object.entries(PROJECT_STATUS_LABEL).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
             AI 에게 묻기
           </Link>
         </div>
-        <textarea name="memo" defaultValue={p.memo} placeholder="메모" rows={3} className="w-full rounded-item border bg-background p-2 text-sm" />
+        <textarea name="memo" defaultValue={p.memo} placeholder="메모" rows={3} className="w-full rounded-item field border p-2 text-sm" />
       </form>
       {/* 폼 안에 폼을 넣으면 화면이 깨지므로 저장 폼 밖에 둔다 */}
       <PolicyToggle kind="project" id={p.id} denied={p.externalPolicy === "deny"} />

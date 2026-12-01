@@ -1,4 +1,4 @@
-import { Clock, Download, ExternalLink, Folder, FolderKanban, FolderOpen, Pencil, Star } from "lucide-react";
+import { Clock, Download, ExternalLink, Folder, FolderKanban, FolderOpen, Folders, Pencil, Star } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { eq } from "drizzle-orm";
@@ -8,7 +8,7 @@ import { SourceIcon } from "@/components/hub-ui";
 import { buttonVariants } from "@/components/ui/button";
 import { bytes, fullDate, relTime, shortPath } from "@/lib/format";
 import { KIND_LABEL } from "@/lib/labels";
-import { categoryCounts, folderTrail, folderTree, listFiles, type Place, type Sort } from "@/server/browse";
+import { categoryCounts, folderTrail, folderTree, listEntries, type Place, type Sort } from "@/server/browse";
 import type { CalendarSnapshot } from "@/server/calendar";
 import { CATEGORIES, CATEGORY_LABEL, type Category } from "@/server/category-labels";
 import { driveExpiry } from "@/server/connectors/gdrive/client";
@@ -49,15 +49,26 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
   const folderId = Number(one("f")) || null;
   const cat = (CATEGORIES as readonly string[]).includes(one("c")) ? (one("c") as Category) : null;
   const tag = one("t") || null;
-  const place: Place = folderId ? { kind: "folder", id: folderId } : cat ? { kind: "category", category: cat } : tag ? { kind: "tag", tag } : { kind: "recent" };
   const sort: Sort = one("sort") in SORTS ? (one("sort") as Sort) : "date";
   const page = Math.max(1, Number(one("page")) || 1);
   const itemId = Number(one("item")) || null;
 
-  const tree = folderTree(db);
+  const tree = folderTree(db, s.folderGroups);
   const trail = folderId ? folderTrail(tree.nodes, folderId) : [];
   const subfolders = folderId ? tree.nodes.filter((n) => n.parentId === folderId) : [];
-  const list = listFiles(db, place, { sort, limit: PAGE, offset: (page - 1) * PAGE });
+  // 폴더 묶기: 가상 폴더면 묶인 파일만, 실제 폴더면 가상 폴더로 옮겨 간 파일은 빼고
+  const place: Place = folderId
+    ? folderId < 0
+      ? { kind: "folder", id: folderId, only: tree.nodes.find((n) => n.id === folderId)?.items ?? [] }
+      : { kind: "folder", id: folderId, hide: subfolders.flatMap((n) => n.items ?? []) }
+    : cat
+      ? { kind: "category", category: cat }
+      : tag
+        ? { kind: "tag", tag }
+        : { kind: "recent" };
+  const list = listEntries(db, place, tree, { sort, limit: PAGE, offset: (page - 1) * PAGE });
+  const groupCount = list.entries.filter((e) => e.type === "group").length;
+  const virtualFolder = folderId != null && folderId < 0;
   const cats = categoryCounts(db);
   const favorites = tiles(db).filter((t) => t.kind !== "url");
   const working = activeProjects(db, 6);
@@ -78,7 +89,7 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
     }
     return `/hub${u.size ? `?${u}` : ""}`;
   };
-  const itemHref = Object.fromEntries(list.rows.map((r) => [r.id, here({ item: r.id })]));
+  const itemHref = Object.fromEntries(list.entries.flatMap((r) => (r.type === "file" ? [[r.id, here({ item: r.id })]] : [])));
   const title =
     place.kind === "folder" ? (trail.at(-1)?.name ?? "폴더") : place.kind === "category" ? CATEGORY_LABEL[place.category] : place.kind === "tag" ? `#${place.tag}` : "최근 30일 수정";
 
@@ -165,7 +176,8 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h1 className="text-2xl font-light">{title}</h1>
               <span className="text-xs text-muted-foreground">
-                파일 {list.total.toLocaleString()}개{place.kind === "folder" && subfolders.length > 0 && ` · 폴더 ${subfolders.length}개`}
+                파일 {list.files.toLocaleString()}개{place.kind === "folder" && subfolders.length > 0 && ` · 폴더 ${subfolders.length}개`}
+                {groupCount > 0 && " · 코드·데이터는 폴더로 묶음"}
               </span>
               <span className="ml-auto flex gap-1 text-xs">
                 {(Object.keys(SORTS) as Sort[]).map((k) => (
@@ -175,7 +187,8 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
                 ))}
               </span>
             </div>
-            {place.kind === "folder" && (
+            {virtualFolder && <p className="text-xs text-muted-foreground">이름이 비슷한 폴더를 허브에서만 묶어 보여 줍니다 (원본은 그대로). 묶는 규칙은 설정 › 폴더 묶기에서 바꿉니다.</p>}
+            {place.kind === "folder" && !virtualFolder && (
               <p className="flex flex-wrap gap-3 text-xs">
                 <Link href={`/folders/${folderId}`} className="text-muted-foreground hover:text-foreground hover:underline">
                   폴더 화면 (프로젝트 연결·즐겨찾기·Finder)
@@ -191,8 +204,8 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
               {subfolders.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/hub?f=${d.id}`} className="flex items-center gap-2 rounded-item border px-2.5 py-2 text-sm hover:bg-muted">
-                    <Folder className="size-4 shrink-0 text-primary/70" />
+                  <Link href={`/hub?f=${d.id}`} title={d.name} className="flex items-center gap-2 rounded-item border px-2.5 py-2 text-sm hover:bg-muted">
+                    {d.virtual ? <Folders className="size-4 shrink-0 text-primary/70" /> : <Folder className="size-4 shrink-0 text-primary/70" />}
                     <span className="truncate">{d.name}</span>
                     <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">{d.total.toLocaleString()}</span>
                   </Link>
@@ -201,7 +214,7 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
             </ul>
           )}
 
-          <FileList rows={list.rows} selected={itemId} itemHref={itemHref} />
+          <FileList entries={list.entries} fold={place.kind === "folder"} selected={itemId} itemHref={itemHref} />
 
           {list.total > PAGE && (
             <div className="flex items-center gap-3 text-sm">

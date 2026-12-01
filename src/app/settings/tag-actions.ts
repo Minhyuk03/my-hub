@@ -13,3 +13,10 @@ export async function saveTagAliases(form: FormData) {
   applyTagAliases(db, aliases);
   refresh();
 }
+
+/** 폴더 묶기 규칙 저장 (허브 화면에만 쓰므로 다시 색인할 것은 없다) */
+export async function saveFolderGroups(form: FormData) {
+  const rules = parseAliasLines(String(form.get("groups") ?? ""));
+  setSetting(getDb(), "folderGroups", Object.fromEntries(Object.entries(rules).filter(([, v]) => v)));
+  refresh();
+}

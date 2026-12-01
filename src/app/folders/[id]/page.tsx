@@ -125,7 +125,7 @@ export default async function FolderPage({ params, searchParams }: PageProps<"/f
         )}
         {projectRows.length > 0 && (
           <form action={linkFolderToProject.bind(null, f.id)} className="flex items-center gap-1">
-            <select name="project" defaultValue="" className="h-7 rounded-full border bg-background px-2 text-xs">
+            <select name="project" defaultValue="" className="h-7 rounded-full glass-btn border px-2 text-xs">
               <option value="" disabled>
                 프로젝트에 연결…
               </option>

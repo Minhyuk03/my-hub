@@ -11,3 +11,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
 };
 export const isCategory = (v: string): v is Category => (CATEGORIES as readonly string[]).includes(v);
 
+
+/** 허브 목록에서 폴더로 묶어 보여 주는 분류: 코드·데이터·기타 (파일 하나하나는 의미가 작다). 문서·노트·사진은 하나씩 */
+export const FOLDED_CATEGORIES: readonly Category[] = ["code", "data", "other"];
+export const isFolded = (category: string | null) => !category || (FOLDED_CATEGORIES as readonly string[]).includes(category);
