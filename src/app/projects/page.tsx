@@ -48,24 +48,24 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
         </Link>
       </div>
 
-      <nav className="grid grid-cols-4 gap-1 rounded-lg border p-1 text-sm">
+      <nav className="glass grid grid-cols-4 gap-1 rounded-full border p-1 text-sm">
         {PARA_TABS.map(([k, label, hint]) => (
           <Link
             key={k}
             href={`/projects?tab=${k}`}
             title={hint}
             aria-current={tab === k ? "page" : undefined}
-            className={`flex items-center justify-center gap-1 rounded-md border px-2 py-1.5 ${tab === k ? "glass-btn font-medium text-foreground" : "border-transparent text-muted-foreground hover:bg-[var(--glass-btn)] hover:text-foreground"}`}
+            className={`flex items-center justify-center gap-1 rounded-full border px-2 py-1.5 ${tab === k ? "glass-btn font-medium text-foreground" : "border-transparent text-muted-foreground hover:bg-[var(--glass-btn)] hover:text-foreground"}`}
           >
             {label} <span className="text-xs text-muted-foreground">{counts[k]}</span>
           </Link>
         ))}
       </nav>
 
-      <div className="space-y-3 rounded-lg border p-4">
+      <div className="space-y-3 rounded-panel border p-4">
         <p className="text-sm text-muted-foreground">{PARA_TABS.find(([k]) => k === tab)![2]}</p>
         <form action={createProjectAction} className="flex gap-2">
-          <select name="kind" defaultValue={tab === "archive" ? "project" : tab} className="h-9 shrink-0 rounded-md border bg-background px-2 text-sm">
+          <select name="kind" defaultValue={tab === "archive" ? "project" : tab} className="h-9 shrink-0 rounded-full border bg-background px-3 text-sm">
             {Object.entries(PROJECT_KIND_LABEL).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -125,7 +125,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
           </CardHeader>
           <CardContent className="space-y-4">
             {suggestions.slice(0, 20).map((s) => (
-              <div key={s.id} className="space-y-2 rounded-md border p-3 text-sm">
+              <div key={s.id} className="space-y-2 rounded-item border p-3 text-sm">
                 <p className="text-muted-foreground">{s.reason}</p>
                 <ul className="space-y-1">
                   {s.folders.map((f) => (
@@ -165,7 +165,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {!list.length && <p className="text-sm text-muted-foreground">아직 없습니다. 위에서 만들거나, 제안을 수락하거나, Obsidian 에서 가져오세요.</p>}
         {list.map((p) => (
-          <Link key={p.id} href={`/projects/${p.id}`} className="rounded-lg border p-4 hover:bg-muted">
+          <Link key={p.id} href={`/projects/${p.id}`} className="rounded-panel border p-4 hover:bg-muted">
             <div className="flex items-center gap-2">
               <span className="min-w-0 truncate font-medium">{p.name}</span>
               {tab === "archive" && (

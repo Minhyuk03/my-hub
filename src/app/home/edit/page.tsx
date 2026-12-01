@@ -46,7 +46,7 @@ export default async function HomeEditPage({ searchParams }: PageProps<"/home/ed
           허브로 →
         </Link>
       </div>
-      {typeof msg === "string" && <p className="rounded-md bg-muted px-3 py-2 text-sm">{msg}</p>}
+      {typeof msg === "string" && <p className="rounded-item bg-muted px-3 py-2 text-sm">{msg}</p>}
 
       <Card id="tiles">
         <CardHeader>
@@ -81,7 +81,7 @@ export default async function HomeEditPage({ searchParams }: PageProps<"/home/ed
             <form action={addTileAction} className="space-y-2">
               <p className="text-sm font-medium">프로젝트 추가</p>
               <input type="hidden" name="kind" value="project" />
-              <select name="target" className="h-8 w-full rounded-md border bg-background px-2 text-sm" required defaultValue="">
+              <select name="target" className="h-8 w-full rounded-full border bg-background px-3 text-sm" required defaultValue="">
                 <option value="" disabled>
                   프로젝트 선택
                 </option>

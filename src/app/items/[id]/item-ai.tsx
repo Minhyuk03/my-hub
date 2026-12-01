@@ -26,7 +26,7 @@ export function ItemAi({ itemId, emoji }: { itemId: number; emoji: Record<string
   if (!p && !manual.length && !simRows.length) return null;
 
   return (
-    <div className="space-y-2 rounded-lg border p-3 text-sm">
+    <div className="space-y-2 rounded-panel border p-3 text-sm">
       {p?.summary && sug?.status !== "rejected" && (
         <p>
           <span className="mr-1 text-xs text-muted-foreground">AI 요약</span>

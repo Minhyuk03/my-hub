@@ -17,7 +17,7 @@ import { ConfirmSubmit } from "./settings/confirm-submit";
 // → About → Profile → Project 사진 격자 → 검은 연락처 띠. 글꼴·색은 layout.tsx·globals.css 공통 (--taupe, --footer).
 
 /** 사진 위에 떠 있는 반투명 판 (흐린 사진이 비쳐 보임) */
-const panel = "rounded-sm bg-background/80 p-6 shadow-2xl backdrop-blur-md sm:p-10";
+const panel = "rounded-panel bg-background/80 p-6 shadow-2xl backdrop-blur-md sm:p-10";
 
 /** 한 화면 = 한 섹션: 스크롤하면 다음 섹션이 화면 가운데로 딱 맞춰 온다 (hero-fx 가 이 페이지에서만 스냅을 켬).
  * 화면보다 긴 섹션(휴대폰의 Project 등)은 그 안에서 그대로 스크롤된다 */
@@ -90,7 +90,7 @@ function SnsList({ sns }: { sns: Profile["sns"] }) {
             {href && <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />}
           </>
         );
-        const box = "flex items-center gap-3 rounded-sm border bg-background/60 px-3 py-2.5";
+        const box = "flex items-center gap-3 rounded-item border bg-background/60 px-3 py-2.5";
         return (
           <li key={i}>
             {href ? (

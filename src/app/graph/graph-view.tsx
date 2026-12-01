@@ -305,7 +305,7 @@ export function GraphView({ opts, reloadKey }: { opts: GraphOptionsState; reload
   return (
     <div className="relative h-full w-full">
       <div ref={box} className="absolute inset-0" />
-      <div className="absolute left-3 top-3 flex items-center gap-2 rounded-md border bg-background/80 px-2 py-1 backdrop-blur">
+      <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full border bg-background/80 px-2 py-1 backdrop-blur">
         <Search className="size-4 text-muted-foreground" />
         <input
           value={q}
@@ -315,7 +315,7 @@ export function GraphView({ opts, reloadKey }: { opts: GraphOptionsState; reload
           className="w-40 bg-transparent text-sm outline-none"
         />
       </div>
-      <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-md border bg-background/80 text-xs backdrop-blur sm:max-w-[60%]">
+      <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-panel border bg-background/80 text-xs backdrop-blur sm:max-w-[60%]">
         <button type="button" onClick={toggleInfo} aria-expanded={infoOpen} className="flex w-full items-center gap-1.5 px-3 py-2 text-left text-muted-foreground hover:text-foreground">
           <ChevronDown className={`size-3.5 shrink-0 transition-transform ${infoOpen ? "" : "-rotate-90"}`} />
           {data ? (

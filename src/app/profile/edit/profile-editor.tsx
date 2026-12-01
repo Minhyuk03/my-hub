@@ -10,7 +10,7 @@ import { saveProfile, uploadProfileImage } from "../actions";
 
 type Row = Record<string, string | number | boolean | null>;
 const inputCls = "h-8";
-const areaCls = "min-h-20 w-full rounded-md border bg-background px-3 py-2 text-sm";
+const areaCls = "min-h-20 w-full rounded-item border bg-background px-3 py-2 text-sm";
 const IMAGE_HINT = "올리기·끌어 놓기, 또는 허브 파일 번호(1234)·/items/1234·https 주소";
 
 type Frame = { label: string; cls: string };
@@ -36,7 +36,7 @@ function FocusPicker({ src, x, y, frames, onChange }: { src: string; x: number; 
   };
   return (
     // 사진 칸이 <label> 안에 있어서, 누른 것이 label 의 다른 버튼(위치·업로드)으로 넘어가지 않게 막는다
-    <div className="flex flex-wrap items-start gap-4 rounded-md border bg-muted/30 p-3" onClick={(e) => e.preventDefault()}>
+    <div className="flex flex-wrap items-start gap-4 rounded-item border bg-muted/30 p-3" onClick={(e) => e.preventDefault()}>
       <div className="space-y-1">
         <p className="text-xs text-muted-foreground">남길 부분을 누르거나 끌어서 고르세요</p>
         <div
@@ -51,7 +51,7 @@ function FocusPicker({ src, x, y, frames, onChange }: { src: string; x: number; 
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- 원본 전체 보기 */}
-          <img src={src} alt="" draggable={false} className="block max-h-72 max-w-full rounded-sm" />
+          <img src={src} alt="" draggable={false} className="block max-h-72 max-w-full rounded-item" />
           <span
             className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow ring-1 ring-black/40"
             style={{ left: `${x}%`, top: `${y}%` }}
@@ -62,7 +62,7 @@ function FocusPicker({ src, x, y, frames, onChange }: { src: string; x: number; 
         {frames.map((f) => (
           <figure key={f.label} className="space-y-1">
             {/* eslint-disable-next-line @next/next/no-img-element -- 칸 모양 미리보기 */}
-            <img src={src} alt="" className={`${f.cls} rounded-sm object-cover`} style={{ objectPosition: `${x}% ${y}%` }} />
+            <img src={src} alt="" className={`${f.cls} rounded-item object-cover`} style={{ objectPosition: `${x}% ${y}%` }} />
             <figcaption className="text-[11px] text-muted-foreground">{f.label}</figcaption>
           </figure>
         ))}
@@ -105,7 +105,7 @@ function ImageField({ id, value, frames, onChange }: { id: string; value: string
   };
   return (
     <div
-      className={`space-y-1 rounded-md ${over ? "ring-2 ring-primary" : ""}`}
+      className={`space-y-1 rounded-item ${over ? "ring-2 ring-primary" : ""}`}
       onDragOver={(e) => {
         e.preventDefault();
         setOver(true);
@@ -124,7 +124,7 @@ function ImageField({ id, value, frames, onChange }: { id: string; value: string
           tabIndex={0}
           title="눌러서 사진 고르기"
           aria-label="사진 고르기"
-          className="size-10 shrink-0 cursor-pointer rounded-sm hover:ring-2 hover:ring-primary/50"
+          className="size-10 shrink-0 cursor-pointer rounded-item hover:ring-2 hover:ring-primary/50"
           onClick={(e) => {
             e.preventDefault();
             if (!busy) input.current?.click();
@@ -138,9 +138,9 @@ function ImageField({ id, value, frames, onChange }: { id: string; value: string
         >
           {src ? (
             // eslint-disable-next-line @next/next/no-img-element -- 올린 사진·허브 파일·외부 주소 미리보기
-            <img src={src} alt="" className="size-10 rounded-sm object-cover" style={{ objectPosition: `${x}% ${y}%` }} />
+            <img src={src} alt="" className="size-10 rounded-item object-cover" style={{ objectPosition: `${x}% ${y}%` }} />
           ) : (
-            <span className="flex size-10 items-center justify-center rounded-sm border border-dashed text-muted-foreground">
+            <span className="flex size-10 items-center justify-center rounded-item border border-dashed text-muted-foreground">
               <Upload className="size-3.5" />
             </span>
           )}
@@ -172,7 +172,7 @@ function Field({ id, def, value, onChange }: { id: string; def: FieldDef; value:
   if (def.type === "multiline") return <textarea id={id} className={areaCls} value={value} placeholder={def.placeholder} onChange={(e) => onChange(e.target.value)} />;
   if (def.type === "stars")
     return (
-      <select id={id} className="h-8 w-full rounded-md border bg-background px-2" value={value || "0"} onChange={(e) => onChange(e.target.value)}>
+      <select id={id} className="h-8 w-full rounded-full border bg-background px-3" value={value || "0"} onChange={(e) => onChange(e.target.value)}>
         {[5, 4, 3, 2, 1, 0].map((n) => (
           <option key={n} value={n}>
             {n ? "★".repeat(n) + "☆".repeat(5 - n) : "표시 안 함"}
@@ -267,7 +267,7 @@ export function ProfileEditor({ initial, hubProjects }: { initial: Profile; hubP
                 setRows(k, next);
               };
               return (
-                <div key={i} className="space-y-2 rounded-lg border p-3">
+                <div key={i} className="space-y-2 rounded-item border p-3">
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {def.fields.map((f) => (
                       <label key={f.key} className={`space-y-1 text-sm ${f.type === "multiline" || f.type === "image" ? "sm:col-span-2" : ""}`}>
@@ -280,7 +280,7 @@ export function ProfileEditor({ initial, hubProjects }: { initial: Profile; hubP
                         <span className="text-xs text-muted-foreground">허브 프로젝트 연결 (노트·파일·저장소)</span>
                         <select
                           id={`pf-${k}-${i}-project`}
-                          className="h-8 w-full rounded-md border bg-background px-2"
+                          className="h-8 w-full rounded-full border bg-background px-3"
                           value={r.projectId == null ? "" : String(r.projectId)}
                           onChange={(e) => set("projectId", e.target.value ? Number(e.target.value) : null)}
                         >

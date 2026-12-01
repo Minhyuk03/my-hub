@@ -78,10 +78,10 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
       <div className="space-y-3">
         {item.previewText?.startsWith("https://") && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.previewText} alt={item.title} className="max-h-[60vh] max-w-full rounded-md border" referrerPolicy="no-referrer" />
+          <img src={item.previewText} alt={item.title} className="max-h-[60vh] max-w-full rounded-item border" referrerPolicy="no-referrer" />
         )}
         {body ? (
-          <pre className="overflow-x-auto whitespace-pre-wrap rounded-md bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>
+          <pre className="overflow-x-auto whitespace-pre-wrap rounded-item bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>
         ) : (
           <p className="text-sm text-muted-foreground">내용 텍스트는 가져오지 않았습니다. (설정 → Figma 에서 켤 수 있음)</p>
         )}
@@ -117,13 +117,13 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
     );
   } else if (item.kind === "image" && item.ext !== "nef") {
     // eslint-disable-next-line @next/next/no-img-element
-    preview = <img src={fileUrl} alt={item.title} className="max-h-[70vh] max-w-full rounded-md" />;
+    preview = <img src={fileUrl} alt={item.title} className="max-h-[70vh] max-w-full rounded-item" />;
   } else if (item.kind === "video") {
-    preview = <video src={fileUrl} controls className="max-h-[70vh] max-w-full rounded-md" />;
+    preview = <video src={fileUrl} controls className="max-h-[70vh] max-w-full rounded-item" />;
   } else if (item.kind === "audio") {
     preview = <audio src={fileUrl} controls />;
   } else if (item.kind === "pdf") {
-    preview = <iframe src={fileUrl} title={item.title} className="h-[75vh] w-full rounded-md border" />;
+    preview = <iframe src={fileUrl} title={item.title} className="h-[75vh] w-full rounded-item border" />;
   } else if (item.state === "cloud_only" && !body) {
     preview = (
       <p className="text-sm text-muted-foreground">
@@ -142,9 +142,9 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
       lang: LANG[item.ext] ?? item.ext,
       themes: { light: "github-light", dark: "github-dark" },
     }).catch(() => null);
-    preview = html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <pre className="overflow-x-auto rounded-md bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
+    preview = html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <pre className="overflow-x-auto rounded-item bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
   } else if (body) {
-    preview = <pre className="overflow-x-auto whitespace-pre-wrap rounded-md bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
+    preview = <pre className="overflow-x-auto whitespace-pre-wrap rounded-item bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
   } else {
     preview = <p className="text-sm text-muted-foreground">{item.noContentReason ? NO_CONTENT_LABEL[item.noContentReason] : "미리보기할 내용이 없습니다."}</p>;
   }

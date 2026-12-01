@@ -23,7 +23,7 @@ export function NavButtons() {
       nav.removeEventListener?.("currententrychange", update);
     };
   }, [pathname]);
-  const btn = "flex size-7 items-center justify-center rounded-sm opacity-60 hover:bg-current/10 hover:opacity-100 disabled:pointer-events-none disabled:opacity-25";
+  const btn = "flex size-7 items-center justify-center rounded-full opacity-60 hover:bg-current/10 hover:opacity-100 disabled:pointer-events-none disabled:opacity-25";
   return (
     // 아이폰 홈 화면 앱처럼 브라우저 버튼이 없을 때를 위한 뒤로·앞으로 (홈은 로고를 누르면 된다)
     <div className="-ml-1.5 flex items-center">

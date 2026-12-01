@@ -69,7 +69,7 @@ function Section({ id, label, title, desc, children }: { id: string; label: stri
 /** 연결 서비스 한 칸: 이름 · 상태 점 · 설명 */
 function Connector({ id, name, on, state, desc, children }: { id: string; name: string; on: boolean | null; state: string; desc: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-24 space-y-3 rounded-sm border bg-card p-5">
+    <div id={id} className="scroll-mt-24 space-y-3 rounded-panel border bg-card p-5">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="font-normal tracking-wide">{name}</h3>
         <span className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -83,14 +83,14 @@ function Connector({ id, name, on, state, desc, children }: { id: string; name: 
   );
 }
 
-const area = "w-full rounded-sm border bg-background p-2 font-mono text-xs";
+const area = "w-full rounded-item border bg-background p-2 font-mono text-xs";
 
 /** 연결 방법 단계 안내. 연결이 안 되어 있거나 끊겼으면 펼쳐 둔다 */
 function HowTo({ title, open, children }: { title: string; open: boolean; children: React.ReactNode }) {
   return (
-    <details open={open} className="rounded-sm border border-dashed px-4 py-3 text-xs">
+    <details open={open} className="rounded-panel border border-dashed px-4 py-3 text-xs">
       <summary className="cursor-pointer select-none text-muted-foreground hover:text-foreground">{title}</summary>
-      <ol className="mt-3 list-decimal space-y-2 pl-4 leading-relaxed text-muted-foreground marker:text-primary [&_a]:text-foreground [&_a]:underline [&_b]:font-normal [&_b]:text-foreground [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:break-all [&_code]:text-foreground">
+      <ol className="mt-3 list-decimal space-y-2 pl-4 leading-relaxed text-muted-foreground marker:text-primary [&_a]:text-foreground [&_a]:underline [&_b]:font-normal [&_b]:text-foreground [&_code]:rounded-item [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:break-all [&_code]:text-foreground">
         {children}
       </ol>
     </details>
@@ -201,7 +201,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           <Section id="sources" label="Sources" title="인덱싱 폴더" desc="등록을 해제해도 실제 파일은 지워지지 않습니다. 허브의 색인에서만 빠집니다. 🔒 는 외부 AI 로 보내지 않기.">
             {!srcs.length && <p className="text-muted-foreground">등록된 폴더가 없습니다.</p>}
             {!!srcs.length && (
-              <ul className="divide-y rounded-sm border bg-card">
+              <ul className="divide-y rounded-panel border bg-card">
                 {srcs.map((src) => (
                   <li key={src.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
                     <SourceIcon kind={src.kind} />
@@ -245,7 +245,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
               <p>
                 이 Mac: {ts ? `${ts.login || "(로그인 정보 없음)"} · https://${ts.dnsName} ${ts.online ? "" : "(오프라인)"}` : "Tailscale 정보를 읽지 못했습니다."}
               </p>
-              <pre className="overflow-x-auto rounded-sm bg-muted p-3 text-xs">{serve || "serve 설정 없음"}</pre>
+              <pre className="overflow-x-auto rounded-item bg-muted p-3 text-xs">{serve || "serve 설정 없음"}</pre>
               <form action={saveAllowlist} className="space-y-2">
                 <label className="block space-y-1">
                   <span className="text-muted-foreground">허용할 Tailscale 로그인 계정 (한 줄에 하나)</span>
@@ -273,7 +273,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           )}
 
           <Section id="connect" label="Connect" title="연결 서비스" desc="모두 읽기 전용입니다. 가져온 문서는 원본 서비스 화면으로 열립니다. 칸마다 연결하는 방법을 순서대로 적어 두었고, 끊긴 칸은 펼쳐져 있습니다.">
-            {typeof driveMsg === "string" && <p className="rounded-sm bg-muted px-3 py-2">{driveMsg}</p>}
+            {typeof driveMsg === "string" && <p className="rounded-item bg-muted px-3 py-2">{driveMsg}</p>}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Connector
                 id="gdrive"
@@ -306,12 +306,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
                     {local ? (
                       <a
                         href="/api/gdrive/connect"
-                        className={`inline-flex h-8 items-center rounded-sm px-3 text-sm ${!s.gdriveAccount || dexp?.expired ? "bg-primary text-primary-foreground hover:opacity-90" : "border hover:bg-muted"}`}
+                        className={`inline-flex h-8 items-center rounded-full px-3 text-sm ${!s.gdriveAccount || dexp?.expired ? "bg-primary text-primary-foreground hover:opacity-90" : "border hover:bg-muted"}`}
                       >
                         {s.gdriveAccount ? "Google Drive 다시 연결" : "Google Drive 연결"}
                       </a>
                     ) : (
-                      <p className="rounded-sm bg-amber-500/10 px-3 py-2 text-amber-700 dark:text-amber-300">
+                      <p className="rounded-item bg-amber-500/10 px-3 py-2 text-amber-700 dark:text-amber-300">
                         지금은 Tailscale 주소로 접속 중이라 여기서는 연결 버튼이 나오지 않습니다. Mac mini 에서 <b className="font-normal">{LOCAL_SETTINGS}#gdrive</b> 를 여세요.
                       </p>
                     )}
@@ -645,7 +645,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
                 { href: "/profile/edit", en: "Edit Profile", ko: "자기소개·경력·프로젝트·사진" },
                 { href: "/home/edit", en: "Edit Hub", ko: "허브 왼쪽 즐겨찾기" },
               ].map((l) => (
-                <Link key={l.href} href={l.href} className="group flex items-center justify-between rounded-sm border bg-card px-5 py-4 hover:border-primary">
+                <Link key={l.href} href={l.href} className="group flex items-center justify-between rounded-panel border bg-card px-5 py-4 hover:border-primary">
                   <span>
                     <span className="block text-[11px] uppercase tracking-[0.25em] text-primary">{l.en}</span>
                     <span className="block text-sm text-muted-foreground">{l.ko}</span>
@@ -663,7 +663,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
             desc="폴더·항목 화면의 🙈 버튼으로 지정합니다. 숨긴 곳은 색인하지 않아 목록·검색·그래프·홈·AI 어디에도 나오지 않고, 그 자료를 인용한 AI 답변도 지웁니다. 실제 파일은 그대로이고, 다시 보이게 하면 다음 스캔에서 새로 색인합니다."
           >
             {s.sensitivePaths.length ? (
-              <ul className="divide-y rounded-sm border bg-card">
+              <ul className="divide-y rounded-panel border bg-card">
                 {s.sensitivePaths.map((p) => (
                   <li key={p} className="flex items-center gap-3 px-4 py-2">
                     <span className="min-w-0 flex-1 break-all text-sm">{shortPath(p)}</span>
@@ -719,7 +719,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
                 </label>
               </div>
               <div className="space-y-3">
-                <div className="divide-y rounded-sm border bg-card px-4 [&>label]:py-2.5">
+                <div className="divide-y rounded-panel border bg-card px-4 [&>label]:py-2.5">
                   <NumField name="fullScanIntervalHours" label="전체 재검사 주기" value={s.fullScanIntervalHours} unit="시간" />
                   <NumField name="maxExtractMB" label="본문 추출 파일 크기 상한" value={s.maxExtractMB} unit="MB" />
                   <NumField name="concurrency" label="동시 처리 수" value={s.concurrency} unit="개" />

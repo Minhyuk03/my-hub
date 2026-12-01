@@ -52,15 +52,15 @@ export function FileList({ rows, selected, itemHref }: { rows: FileRow[]; select
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <label className="flex h-8 flex-1 items-center gap-2 rounded-sm border px-2 text-sm focus-within:ring-2 focus-within:ring-ring/50">
+        <label className="flex h-8 flex-1 items-center gap-2 rounded-full border px-3 text-sm focus-within:ring-2 focus-within:ring-ring/50">
           <Search className="size-3.5 text-muted-foreground" />
           <input id="hub-filter" value={q} onChange={(e) => setQ(e.target.value)} placeholder="이 목록에서 거르기" className="min-w-0 flex-1 bg-transparent outline-none" />
         </label>
-        <div className="glass flex gap-0.5 rounded-md border p-0.5">
-          <button type="button" onClick={() => pick("list")} className={`flex size-7 items-center justify-center rounded-sm border ${view === "list" ? "glass-btn" : "border-transparent text-muted-foreground hover:text-foreground"}`} aria-label="목록으로 보기" aria-pressed={view === "list"}>
+        <div className="glass flex gap-0.5 rounded-full border p-0.5">
+          <button type="button" onClick={() => pick("list")} className={`flex size-7 items-center justify-center rounded-full border ${view === "list" ? "glass-btn" : "border-transparent text-muted-foreground hover:text-foreground"}`} aria-label="목록으로 보기" aria-pressed={view === "list"}>
             <List className="size-4" />
           </button>
-          <button type="button" onClick={() => pick("grid")} className={`flex size-7 items-center justify-center rounded-sm border ${view === "grid" ? "glass-btn" : "border-transparent text-muted-foreground hover:text-foreground"}`} aria-label="격자로 보기" aria-pressed={view === "grid"}>
+          <button type="button" onClick={() => pick("grid")} className={`flex size-7 items-center justify-center rounded-full border ${view === "grid" ? "glass-btn" : "border-transparent text-muted-foreground hover:text-foreground"}`} aria-label="격자로 보기" aria-pressed={view === "grid"}>
             <LayoutGrid className="size-4" />
           </button>
         </div>
@@ -90,12 +90,12 @@ export function FileList({ rows, selected, itemHref }: { rows: FileRow[]; select
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {shown.map((r) => (
             <li key={r.id}>
-              <Link href={itemHref[r.id]} onClick={(e) => open(e, r.id)} scroll={false} className={`block rounded-sm border p-1.5 text-xs ${selected === r.id ? "border-primary bg-primary/10" : "hover:bg-muted"}`}>
+              <Link href={itemHref[r.id]} onClick={(e) => open(e, r.id)} scroll={false} className={`block rounded-item border p-1.5 text-xs ${selected === r.id ? "border-primary bg-primary/10" : "hover:bg-muted"}`}>
                 {/* 이 Mac 에 받아져 있는 사진만 작게 보여 준다 (iCloud 에만 있는 파일을 열면 내려받기가 시작되므로) */}
                 {r.kind === "image" && r.state === "ok" && !CLOUD.has(r.sourceKind) ? (
-                  <CoverImage src={`/api/items/${r.id}/file`} className="aspect-square w-full rounded-sm" />
+                  <CoverImage src={`/api/items/${r.id}/file`} className="aspect-square w-full rounded-item" />
                 ) : (
-                  <div className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-sm bg-muted">
+                  <div className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-item bg-muted">
                     <KindIcon kind={r.kind} />
                     <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{r.ext}</span>
                   </div>

@@ -62,7 +62,7 @@ export default async function ExternalLogPage() {
             {r.items.length > 0 && (
               <div className="flex flex-wrap gap-1">
                 {r.items.map((it) => (
-                  <Link key={it.id} href={`/items/${it.id}`} className="max-w-60 truncate rounded border px-2 py-0.5 text-xs hover:bg-muted">
+                  <Link key={it.id} href={`/items/${it.id}`} className="max-w-60 truncate rounded-full border px-2 py-0.5 text-xs hover:bg-muted">
                     {it.title}
                   </Link>
                 ))}

@@ -19,7 +19,6 @@ const PAGES = [
   { href: "/projects", label: "PARA · 프로젝트" },
   { href: "/graph", label: "그래프" },
   { href: "/chat", label: "AI 채팅" },
-  { href: "/ai-code", label: "AI 코드" },
   { href: "/ai", label: "AI 정리" },
   { href: "/duplicates", label: "중복 파일" },
   { href: "/status", label: "동기화 상태" },
@@ -117,7 +116,7 @@ export function SearchPalette() {
   const pageItems = (
     <Command.Group heading="이동" className={group}>
       {pages.map((p) => (
-        <Command.Item key={p.href} value={`page:${p.href}`} onSelect={() => go(p.href)} className="cursor-pointer rounded-md px-2 py-1.5 text-sm text-foreground data-[selected=true]:bg-muted">
+        <Command.Item key={p.href} value={`page:${p.href}`} onSelect={() => go(p.href)} className="cursor-pointer rounded-item px-2 py-1.5 text-sm text-foreground data-[selected=true]:bg-muted">
           {p.label}
         </Command.Item>
       ))}
@@ -129,18 +128,18 @@ export function SearchPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-[11px] uppercase tracking-[0.25em] opacity-70 hover:bg-current/10 hover:opacity-100"
+        className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.25em] opacity-70 hover:bg-current/10 hover:opacity-100"
         aria-label="검색 (⌘K)"
       >
         <Search className="size-4" />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded-sm border border-current/30 px-1 text-[10px] tracking-normal lg:inline">⌘K</kbd>
+        <kbd className="hidden rounded-xs border border-current/30 px-1 text-[10px] tracking-normal lg:inline">⌘K</kbd>
       </button>
       {open && (
         <div className="fixed inset-0 z-50 bg-black/40 p-2 pt-[10vh] sm:p-4 sm:pt-[12vh]" onMouseDown={() => setOpen(false)}>
           <Command
             shouldFilter={false}
-            className="mx-auto max-w-2xl overflow-hidden glass-float rounded-lg border border-[var(--glass-edge)] bg-popover text-popover-foreground shadow-xl"
+            className="mx-auto max-w-2xl overflow-hidden glass-float rounded-panel border border-[var(--glass-edge)] bg-popover text-popover-foreground shadow-xl"
             onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 border-b px-3">
@@ -158,7 +157,7 @@ export function SearchPalette() {
               {!typed && visits.length > 0 && (
                 <Command.Group heading="최근 연 항목" className={group}>
                   {visits.map((v) => (
-                    <Command.Item key={v.id} value={`visit:${v.id}`} onSelect={() => go(`/items/${v.id}`)} className="cursor-pointer rounded-md px-2 py-1.5 text-foreground data-[selected=true]:bg-muted">
+                    <Command.Item key={v.id} value={`visit:${v.id}`} onSelect={() => go(`/items/${v.id}`)} className="cursor-pointer rounded-item px-2 py-1.5 text-foreground data-[selected=true]:bg-muted">
                       <div className="flex items-center gap-2">
                         <SourceIcon kind={v.sourceKind} />
                         <span className="truncate text-sm font-medium">{v.title}</span>
@@ -173,7 +172,7 @@ export function SearchPalette() {
                   {recent
                     .filter((h) => !visitIds.has(h.id))
                     .map((h) => (
-                      <Command.Item key={h.id} value={`recent:${h.id}`} onSelect={() => go(`/items/${h.id}`)} className="cursor-pointer rounded-md px-2 py-1.5 text-foreground data-[selected=true]:bg-muted">
+                      <Command.Item key={h.id} value={`recent:${h.id}`} onSelect={() => go(`/items/${h.id}`)} className="cursor-pointer rounded-item px-2 py-1.5 text-foreground data-[selected=true]:bg-muted">
                         <div className="flex items-center gap-2">
                           <SourceIcon kind={h.sourceKind} />
                           <span className="truncate text-sm font-medium">{h.title}</span>
@@ -191,7 +190,7 @@ export function SearchPalette() {
                   key={h.id}
                   value={String(h.id)}
                   onSelect={() => go(`/items/${h.id}`)}
-                  className="cursor-pointer rounded-md px-2 py-2 data-[selected=true]:bg-muted"
+                  className="cursor-pointer rounded-item px-2 py-2 data-[selected=true]:bg-muted"
                 >
                   <div className="flex items-center gap-2">
                     <SourceIcon kind={h.sourceKind} />
@@ -211,7 +210,7 @@ export function SearchPalette() {
                 <Command.Item
                   value="__all"
                   onSelect={() => go(`/search?q=${encodeURIComponent(q)}${catQuery()}`)}
-                  className="cursor-pointer rounded-md px-2 py-2 text-sm text-muted-foreground data-[selected=true]:bg-muted"
+                  className="cursor-pointer rounded-item px-2 py-2 text-sm text-muted-foreground data-[selected=true]:bg-muted"
                 >
                   전체 결과 {total.toLocaleString()}건 보기 (필터 사용) →
                 </Command.Item>

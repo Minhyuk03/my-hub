@@ -42,7 +42,7 @@ export function Highlighted({ text, ranges }: { text: string; ranges: [number, n
   ranges.forEach(([s, e], i) => {
     if (s > pos) parts.push(text.slice(pos, s));
     parts.push(
-      <mark key={i} className="rounded-sm bg-yellow-200 px-0.5 text-foreground dark:bg-yellow-700/60">
+      <mark key={i} className="rounded-xs bg-yellow-200 px-0.5 text-foreground dark:bg-yellow-700/60">
         {text.slice(s, e)}
       </mark>,
     );
@@ -67,7 +67,7 @@ export type ItemRowData = {
 export function ItemRow({ item, open, children }: { item: ItemRowData; open?: OriginalLink | null; children?: React.ReactNode }) {
   // 줄 전체가 상세 페이지 링크(after: 로 덮음). 원본 열기 링크는 그 위에 따로 놓는다 (링크 안에 링크를 넣지 않게)
   return (
-    <div className="relative rounded-md px-2 py-2 hover:bg-muted">
+    <div className="relative rounded-item px-2 py-2 hover:bg-muted">
       <div className="flex items-center gap-2">
         <SourceIcon kind={item.sourceKind} />
         <Link href={`/items/${item.id}`} className="truncate font-medium after:absolute after:inset-0 after:content-['']">

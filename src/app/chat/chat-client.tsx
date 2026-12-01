@@ -92,7 +92,7 @@ function Sources({ citations, pending }: { citations: Citation[]; pending?: bool
         </summary>
         <ul className="mt-2 space-y-2">
           {sorted.map((c) => (
-            <li key={c.n} className={`rounded-2xl border border-[var(--glass-edge)] bg-[var(--glass-btn)] p-3 ${c.cited ? "" : "opacity-60"}`}>
+            <li key={c.n} className={`rounded-item border border-[var(--glass-edge)] bg-[var(--glass-btn)] p-3 ${c.cited ? "" : "opacity-60"}`}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-primary/15 px-1.5 font-semibold text-primary">{c.n}</span>
                 <Link href={`/items/${c.itemId}`} className="min-w-0 truncate font-medium hover:underline">
@@ -112,9 +112,9 @@ function Sources({ citations, pending }: { citations: Citation[]; pending?: bool
 }
 
 function MessageView({ m }: { m: Msg }) {
-  if (m.role === "user") return <div className="glass-btn-primary ml-auto max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-br-lg border px-4 py-2.5 text-sm">{m.content}</div>;
+  if (m.role === "user") return <div className="glass-btn-primary ml-auto max-w-[85%] whitespace-pre-wrap rounded-panel rounded-br-item border px-4 py-2.5 text-sm">{m.content}</div>;
   return (
-    <div className="glass max-w-full rounded-3xl rounded-bl-lg border px-5 py-4">
+    <div className="glass max-w-full rounded-panel rounded-bl-item border px-5 py-4">
       <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <span>
           {PROVIDER_LABEL[m.provider ?? ""] ?? m.provider} {m.model && <span className="opacity-70">· {m.model}</span>}
@@ -245,7 +245,7 @@ export function ChatClient({
   return (
     <div className="flex min-h-[70vh] flex-col gap-3">
       {/* 질문 칸: 바로 물어볼 수 있게 맨 위에 (범위·AI 고르기·빠른 질문·입력) */}
-      <div className="glass space-y-3 rounded-3xl border p-4">
+      <div className="glass space-y-3 rounded-panel border p-4">
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted-foreground">범위</span>
           {thread ? (
@@ -337,7 +337,7 @@ export function ChatClient({
             }}
             rows={2}
             placeholder="질문을 입력하세요 (Shift+Enter 줄바꿈)"
-            className="min-h-12 flex-1 resize-y rounded-2xl border border-[var(--glass-edge)] bg-[var(--glass-btn)] px-4 py-3 text-sm shadow-[inset_0_1px_2px_oklch(0_0_0/0.06)] outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="min-h-12 flex-1 resize-y rounded-panel border border-[var(--glass-edge)] bg-[var(--glass-btn)] px-4 py-3 text-sm shadow-[inset_0_1px_2px_oklch(0_0_0/0.06)] outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           />
           {busy ? (
             <Button type="button" variant="outline" className="h-12 rounded-full px-5" onClick={() => abort.current?.abort()}>
@@ -357,7 +357,7 @@ export function ChatClient({
       {/* 메시지 */}
       <div className="flex-1 space-y-3">
         {!thread && !pending && (
-          <div className="glass rounded-3xl border p-6 text-sm text-muted-foreground">
+          <div className="glass rounded-panel border p-6 text-sm text-muted-foreground">
             허브에 있는 내 자료를 찾아 근거로 답합니다. 답마다 출처 번호가 붙고, 답할 때 쓴 원문도 함께 저장됩니다.
             <br />
             {providers.length === 1 ? (

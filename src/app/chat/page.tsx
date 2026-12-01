@@ -52,7 +52,7 @@ export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
   // 대화 목록: 최근 5개는 바로, 나머지는 펼쳐서 (넓은 화면은 왼쪽, 좁은 화면은 질문 칸 아래)
   const row = (t: (typeof threads)[number]) => (
     <li key={t.id}>
-      <Link href={`/chat?t=${t.id}`} className={`flex items-baseline gap-2 rounded-xl border px-3 py-2 ${t.id === tid ? "glass-btn font-medium" : "border-transparent hover:bg-[var(--glass-btn)]"}`} title={t.title}>
+      <Link href={`/chat?t=${t.id}`} className={`flex items-baseline gap-2 rounded-item border px-3 py-2 ${t.id === tid ? "glass-btn font-medium" : "border-transparent hover:bg-[var(--glass-btn)]"}`} title={t.title}>
         <span className="min-w-0 flex-1 truncate">{t.title}</span>
         <span className="shrink-0 text-xs text-muted-foreground">{relTime(t.updatedAt)}</span>
       </Link>
@@ -61,7 +61,7 @@ export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
   const recent = threads.slice(0, RECENT_THREADS);
   const older = threads.slice(RECENT_THREADS);
   const history = (
-    <div className="glass space-y-2 rounded-3xl border p-4">
+    <div className="glass space-y-2 rounded-panel border p-4">
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">최근 대화</h2>
         <Link href="/chat" className="text-sm text-primary hover:underline">

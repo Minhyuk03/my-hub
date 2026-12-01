@@ -79,7 +79,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
         <CategoryFilter />
         <fieldset className="space-y-1">
           <legend className="mb-1 font-medium">수정 날짜</legend>
-          <select name="date" defaultValue={p.get("date") ?? ""} className="w-full rounded-md border bg-background px-2 py-1">
+          <select name="date" defaultValue={p.get("date") ?? ""} className="w-full rounded-full border bg-background px-3 py-1">
             <option value="">전체</option>
             {Object.entries(DATE_RANGES).map(([k, v]) => (
               <option key={k} value={k}>
@@ -91,7 +91,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
         {projectRows.length > 0 && (
           <fieldset className="space-y-1">
             <legend className="mb-1 font-medium">프로젝트</legend>
-            <select name="project" defaultValue={p.get("project") ?? ""} className="w-full rounded-md border bg-background px-2 py-1">
+            <select name="project" defaultValue={p.get("project") ?? ""} className="w-full rounded-full border bg-background px-3 py-1">
               <option value="">전체</option>
               {projectRows.map((pr) => (
                 <option key={pr.id} value={pr.id}>
@@ -104,7 +104,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
         {tags.length > 0 && (
           <fieldset className="space-y-1">
             <legend className="mb-1 font-medium">태그</legend>
-            <select name="tag" defaultValue={p.get("tag") ?? ""} className="w-full rounded-md border bg-background px-2 py-1">
+            <select name="tag" defaultValue={p.get("tag") ?? ""} className="w-full rounded-full border bg-background px-3 py-1">
               <option value="">전체</option>
               {tags.map((t) => (
                 <option key={t.name} value={t.name}>
@@ -153,7 +153,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
               {r.hits.map((h) => (
                 <ItemRow key={h.id} item={h} open={originalLink(h)}>
                   {"similarity" in h && typeof h.similarity === "number" && !h.highlights.length && (
-                    <span className="ml-6 rounded bg-muted px-1.5 text-[10px] text-muted-foreground">뜻이 비슷함 {Math.round(h.similarity * 100)}%</span>
+                    <span className="ml-6 rounded-full bg-muted px-1.5 text-[10px] text-muted-foreground">뜻이 비슷함 {Math.round(h.similarity * 100)}%</span>
                   )}
                   {h.snippet && (
                     <p className="line-clamp-2 pl-6 text-sm">

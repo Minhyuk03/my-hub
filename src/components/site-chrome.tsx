@@ -13,7 +13,6 @@ const LABELS: [string, string][] = [
   ["/projects", "PARA"],
   ["/graph", "Graph"],
   ["/chat", "AI Chat"],
-  ["/ai-code", "AI Code"],
   ["/ai", "AI"],
   ["/settings", "Settings"],
   ["/status", "Status"],

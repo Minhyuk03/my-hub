@@ -26,7 +26,7 @@ export function DrivePicker() {
         </Button>
       )}
       {l && (
-        <div className="space-y-2 rounded-md border p-3">
+        <div className="space-y-2 rounded-item border p-3">
           <div className="flex flex-wrap items-center gap-2 text-sm">
             {l.parent && (
               <Button variant="ghost" size="sm" onClick={() => open(l.parent!)} disabled={pending}>
@@ -43,7 +43,7 @@ export function DrivePicker() {
           <ul className="max-h-72 overflow-y-auto text-sm">
             {l.folders.map((f) => (
               <li key={f.id}>
-                <button type="button" onClick={() => open(f.id)} disabled={pending} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-muted">
+                <button type="button" onClick={() => open(f.id)} disabled={pending} className="flex w-full items-center gap-2 rounded-item px-2 py-1.5 text-left hover:bg-muted">
                   <Folder className="size-4 text-muted-foreground" />
                   <span className="truncate">{f.name}</span>
                   <ChevronRight className="ml-auto size-4 text-muted-foreground" />

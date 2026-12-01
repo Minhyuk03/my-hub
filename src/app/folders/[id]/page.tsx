@@ -125,7 +125,7 @@ export default async function FolderPage({ params, searchParams }: PageProps<"/f
         )}
         {projectRows.length > 0 && (
           <form action={linkFolderToProject.bind(null, f.id)} className="flex items-center gap-1">
-            <select name="project" defaultValue="" className="h-7 rounded-md border bg-background px-1 text-xs">
+            <select name="project" defaultValue="" className="h-7 rounded-full border bg-background px-2 text-xs">
               <option value="" disabled>
                 프로젝트에 연결…
               </option>
@@ -144,7 +144,7 @@ export default async function FolderPage({ params, searchParams }: PageProps<"/f
       {subfolders.length > 0 && (
         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
           {subfolders.map((d) => (
-            <Link key={d.id} href={`/folders/${d.id}`} className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm hover:bg-muted">
+            <Link key={d.id} href={`/folders/${d.id}`} className="flex items-center gap-2 rounded-item border px-3 py-2 text-sm hover:bg-muted">
               <Folder className="size-4 text-muted-foreground" />
               <span className="truncate">{d.name}</span>
             </Link>

@@ -258,7 +258,7 @@ export default async function AiPage() {
           {paraRows.map((m) => (
             <div key={m.id} className="space-y-1 py-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded bg-muted px-1.5 text-xs">{m.kind === "archive" ? "폴더 보관" : "노트 이동"}</span>
+                <span className="rounded-full bg-muted px-2 text-xs">{m.kind === "archive" ? "폴더 보관" : "노트 이동"}</span>
                 <span className="text-xs text-muted-foreground">{m.reason}</span>
                 <span className="ml-auto flex gap-1">
                   <form action={acceptParaMoveAction.bind(null, m.id)}>
@@ -318,7 +318,7 @@ export default async function AiPage() {
                 <Link href={`/items/${r.itemId}`} className="truncate font-medium hover:underline">
                   {r.title}
                 </Link>
-                {r.p.para && <span className="rounded bg-muted px-1.5 text-xs text-muted-foreground">{PARA[r.p.para] ?? r.p.para}</span>}
+                {r.p.para && <span className="rounded-full bg-muted px-2 text-xs text-muted-foreground">{PARA[r.p.para] ?? r.p.para}</span>}
                 {(currentTags.get(r.itemId) ?? []).map((t) => (
                   <span key={t} className="text-xs text-muted-foreground">
                     #{t}
