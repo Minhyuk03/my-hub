@@ -50,7 +50,7 @@ export default async function StatusPage() {
         </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {srcs.map((s) => {
           const pct = s.job?.total ? Math.min(100, Math.round((s.job.processed / s.job.total) * 100)) : null;
           return (

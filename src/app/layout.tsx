@@ -5,7 +5,8 @@ import "./globals.css";
 import { AppHeader, NAV } from "@/components/app-header";
 import { PageLabel, SiteFooter } from "@/components/site-chrome";
 import { getDb } from "@/server/db";
-import { normalizeProfile } from "@/server/profile";
+import { GlassBackdrop } from "@/components/glass-backdrop";
+import { imagePos, imageSrc, normalizeProfile } from "@/server/profile";
 import { getSettings } from "@/server/settings";
 
 // 영문 글꼴 (한글은 globals.css 의 --font-sans 에서 시스템 글꼴로 이어짐). 빌드 때 받아 허브가 직접 제공한다
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: swScript }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <GlassBackdrop src={imageSrc(p.hero)} position={imagePos(p.hero)} />
         <AppHeader brand={brand} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
           <PageLabel />

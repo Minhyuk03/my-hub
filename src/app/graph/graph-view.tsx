@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type ForceGraphType from "force-graph";
@@ -52,6 +52,24 @@ export function GraphView({ opts, reloadKey }: { opts: GraphOptionsState; reload
   const fg = useRef<ForceGraphType<FGNode, FGLink> | null>(null);
   const [data, setData] = useState<Data | null>(null);
   const [q, setQ] = useState("");
+  // 정보창(개수·색 범례) 접기: 기억한 값 → 없으면 좁은 화면(휴대폰)은 접어서 시작
+  const [infoOpen, setInfoOpen] = useState(true);
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("hub.graph.info");
+    } catch {}
+    // 브라우저에 기억한 값과 화면 폭은 화면이 뜬 뒤에만 알 수 있다 (서버 렌더링과 맞추기 위해)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setInfoOpen(saved ? saved === "open" : !matchMedia("(max-width: 767px)").matches);
+  }, []);
+  const toggleInfo = () =>
+    setInfoOpen((v) => {
+      try {
+        localStorage.setItem("hub.graph.info", v ? "closed" : "open");
+      } catch {}
+      return !v;
+    });
   const [dark, setDark] = useState(true);
   const hover = useRef<FGNode | null>(null);
   // 점들이 멈추면 라이브러리가 다시 그리기를 쉬므로, 마우스를 올리는 등 강조가 바뀔 때 잠깐 다시 그리게 한다
@@ -297,24 +315,29 @@ export function GraphView({ opts, reloadKey }: { opts: GraphOptionsState; reload
           className="w-40 bg-transparent text-sm outline-none"
         />
       </div>
-      <div className="absolute bottom-3 left-3 max-w-[60%] space-y-1 rounded-md border bg-background/80 px-3 py-2 text-xs backdrop-blur">
-        {data ? (
-          <p className="text-muted-foreground">
-            {opts.all ? "문서" : "노트"} {data.stats.notes.toLocaleString()} · 연결 {data.stats.links.toLocaleString()}
-            {opts.tags && ` · 태그 ${data.stats.tags}`}
-            {opts.suggested && ` · AI 제안 ${data.stats.suggested}개(점선)`}
-          </p>
-        ) : (
-          <p className="text-muted-foreground">불러오는 중…</p>
-        )}
-        <div className="flex flex-wrap gap-x-3 gap-y-1">
-          {groups.slice(0, 10).map(([g, c]) => (
-            <span key={g} className="flex max-w-48 items-center gap-1" title={g}>
-              <span className="inline-block size-2 shrink-0 rounded-full" style={{ background: c }} />
-              <span className="truncate">{g}</span>
+      <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-md border bg-background/80 text-xs backdrop-blur sm:max-w-[60%]">
+        <button type="button" onClick={toggleInfo} aria-expanded={infoOpen} className="flex w-full items-center gap-1.5 px-3 py-2 text-left text-muted-foreground hover:text-foreground">
+          <ChevronDown className={`size-3.5 shrink-0 transition-transform ${infoOpen ? "" : "-rotate-90"}`} />
+          {data ? (
+            <span className="truncate">
+              {opts.all ? "문서" : "노트"} {data.stats.notes.toLocaleString()} · 연결 {data.stats.links.toLocaleString()}
+              {opts.tags && ` · 태그 ${data.stats.tags}`}
+              {opts.suggested && ` · AI 제안 ${data.stats.suggested}개(점선)`}
             </span>
-          ))}
-        </div>
+          ) : (
+            <span>불러오는 중…</span>
+          )}
+        </button>
+        {infoOpen && (
+          <div className="flex flex-wrap gap-x-3 gap-y-1 px-3 pb-2">
+            {groups.slice(0, 10).map(([g, c]) => (
+              <span key={g} className="flex max-w-48 items-center gap-1" title={g}>
+                <span className="inline-block size-2 shrink-0 rounded-full" style={{ background: c }} />
+                <span className="truncate">{g}</span>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
       {data && !data.nodes.length && (
         <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-muted-foreground">

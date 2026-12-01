@@ -137,7 +137,7 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
           {driveNotice} → 설정에서 다시 연결
         </Link>
       )}
-      <div className="grid gap-6 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)_19rem]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)_19rem]">
         {/* 왼쪽: 넓은 화면에서는 붙어 있고, 좁은 화면에서는 접어 둔다 */}
         <aside className="hidden md:block">
           <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pr-1">{sidebar}</div>
@@ -169,7 +169,7 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
               </span>
               <span className="ml-auto flex gap-1 text-xs">
                 {(Object.keys(SORTS) as Sort[]).map((k) => (
-                  <Link key={k} href={here({ sort: k === "date" ? null : k, page: null })} scroll={false} className={`rounded-full border px-2 py-0.5 ${k === sort ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}>
+                  <Link key={k} href={here({ sort: k === "date" ? null : k, page: null })} scroll={false} className={`rounded-full border px-2 py-0.5 ${k === sort ? "glass-btn-primary" : "glass-btn text-muted-foreground"}`}>
                     {SORTS[k]}
                   </Link>
                 ))}

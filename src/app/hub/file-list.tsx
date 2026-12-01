@@ -56,11 +56,11 @@ export function FileList({ rows, selected, itemHref }: { rows: FileRow[]; select
           <Search className="size-3.5 text-muted-foreground" />
           <input id="hub-filter" value={q} onChange={(e) => setQ(e.target.value)} placeholder="이 목록에서 거르기" className="min-w-0 flex-1 bg-transparent outline-none" />
         </label>
-        <div className="flex rounded-sm border">
-          <button type="button" onClick={() => pick("list")} className={`flex size-8 items-center justify-center ${view === "list" ? "bg-muted" : "text-muted-foreground"}`} aria-label="목록으로 보기" aria-pressed={view === "list"}>
+        <div className="glass flex gap-0.5 rounded-md border p-0.5">
+          <button type="button" onClick={() => pick("list")} className={`flex size-7 items-center justify-center rounded-sm border ${view === "list" ? "glass-btn" : "border-transparent text-muted-foreground hover:text-foreground"}`} aria-label="목록으로 보기" aria-pressed={view === "list"}>
             <List className="size-4" />
           </button>
-          <button type="button" onClick={() => pick("grid")} className={`flex size-8 items-center justify-center ${view === "grid" ? "bg-muted" : "text-muted-foreground"}`} aria-label="격자로 보기" aria-pressed={view === "grid"}>
+          <button type="button" onClick={() => pick("grid")} className={`flex size-7 items-center justify-center rounded-sm border ${view === "grid" ? "glass-btn" : "border-transparent text-muted-foreground hover:text-foreground"}`} aria-label="격자로 보기" aria-pressed={view === "grid"}>
             <LayoutGrid className="size-4" />
           </button>
         </div>

@@ -73,7 +73,7 @@ export default async function HomeEditPage({ searchParams }: PageProps<"/home/ed
             ))}
             {!tileList.length && <li className="py-1.5 text-sm text-muted-foreground">아직 없습니다.</li>}
           </ul>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="space-y-2">
               <p className="text-sm font-medium">폴더 추가</p>
               <TileFolderPicker />

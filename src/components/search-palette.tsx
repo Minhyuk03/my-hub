@@ -140,7 +140,7 @@ export function SearchPalette() {
         <div className="fixed inset-0 z-50 bg-black/40 p-2 pt-[10vh] sm:p-4 sm:pt-[12vh]" onMouseDown={() => setOpen(false)}>
           <Command
             shouldFilter={false}
-            className="mx-auto max-w-2xl overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-xl"
+            className="mx-auto max-w-2xl overflow-hidden glass-float rounded-lg border border-[var(--glass-edge)] bg-popover text-popover-foreground shadow-xl"
             onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 border-b px-3">

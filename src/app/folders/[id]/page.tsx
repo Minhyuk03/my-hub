@@ -142,7 +142,7 @@ export default async function FolderPage({ params, searchParams }: PageProps<"/f
         )}
       </div>
       {subfolders.length > 0 && (
-        <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
           {subfolders.map((d) => (
             <Link key={d.id} href={`/folders/${d.id}`} className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm hover:bg-muted">
               <Folder className="size-4 text-muted-foreground" />
@@ -156,7 +156,7 @@ export default async function FolderPage({ params, searchParams }: PageProps<"/f
           <span>파일 {total.toLocaleString()}개{total > PAGE && ` · ${(page - 1) * PAGE + 1}–${Math.min(page * PAGE, total)}`}</span>
           <span className="ml-auto">정렬</span>
           {(Object.keys(SORTS) as Sort[]).map((k) => (
-            <Link key={k} href={href({ sort: k })} className={`rounded-full border px-2 py-0.5 ${k === sort ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
+            <Link key={k} href={href({ sort: k })} className={`rounded-full border px-2 py-0.5 ${k === sort ? "glass-btn-primary" : "glass-btn"}`}>
               {SORTS[k]}
             </Link>
           ))}

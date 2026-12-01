@@ -16,7 +16,7 @@ export function TagChips({ id, tags, emoji }: { id: number; tags: string[]; emoj
           key={t}
           type="button"
           onClick={() => toggle(t)}
-          className={`rounded-full border px-2 py-0.5 text-xs ${sel.includes(t) ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground line-through"}`}
+          className={`rounded-full border px-2 py-0.5 text-xs ${sel.includes(t) ? "glass-btn-primary" : "glass-btn text-muted-foreground line-through"}`}
         >
           {emoji[t.split("/")[0]] ? `${emoji[t.split("/")[0]]} ` : ""}#{t}
         </button>

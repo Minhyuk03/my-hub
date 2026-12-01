@@ -1,6 +1,7 @@
 import { asc, desc, eq, inArray } from "drizzle-orm";
 import type { Db } from "../db";
-import { chatCitations, chatMessages, chatThreads, externalLog, items, projects, type ChatScope } from "../db/schema";
+import { chatCitations, chatMessages, chatThreads, externalLog, items, projects, sources, type ChatScope } from "../db/schema";
+import { originalLink } from "../items/original";
 
 export function listThreads(db: Db, limit = 50) {
   return db.select().from(chatThreads).orderBy(desc(chatThreads.updatedAt)).limit(limit).all();
@@ -13,9 +14,20 @@ export function getThread(db: Db, id: number) {
   const msgs = db.select().from(chatMessages).where(eq(chatMessages.threadId, id)).orderBy(asc(chatMessages.id)).all();
   const ids = msgs.map((m) => m.id);
   const cites = ids.length ? db.select().from(chatCitations).where(inArray(chatCitations.messageId, ids)).orderBy(asc(chatCitations.n)).all() : [];
+  // 근거 문서마다 원본으로 바로 가는 링크 (지금 상태 기준: 지워졌거나 소스가 꺼졌으면 없음)
+  const itemIds = [...new Set(cites.map((c) => c.itemId))];
+  const rows = itemIds.length
+    ? db
+        .select({ id: items.id, path: items.path, ext: items.ext, state: items.state, url: items.url, sourceKind: sources.kind, sourceStatus: sources.status })
+        .from(items)
+        .innerJoin(sources, eq(sources.id, items.sourceId))
+        .where(inArray(items.id, itemIds))
+        .all()
+    : [];
+  const open = new Map(rows.map((r) => [r.id, originalLink(r)]));
   return {
     ...t,
-    messages: msgs.map((m) => ({ ...m, citations: cites.filter((c) => c.messageId === m.id) })),
+    messages: msgs.map((m) => ({ ...m, citations: cites.filter((c) => c.messageId === m.id).map((c) => ({ ...c, open: open.get(c.itemId) ?? null })) })),
   };
 }
 

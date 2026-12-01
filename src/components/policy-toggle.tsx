@@ -7,7 +7,7 @@ export function PolicyToggle({ kind, id, denied, inherited = [] }: { kind: "sour
     <form action={setPolicyAction.bind(null, kind, id, !denied)} className="inline-flex flex-wrap items-center gap-2 text-sm">
       <button
         type="submit"
-        className={`rounded-full border px-3 py-1 text-xs ${denied ? "border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300" : "text-muted-foreground hover:bg-muted"}`}
+        className={`glass-btn rounded-full border px-3 py-1 text-xs ${denied ? "border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300" : "text-muted-foreground"}`}
         title={denied ? `${what}의 외부 AI 전송 금지를 풉니다` : `${what}을(를) Claude·ChatGPT 로 보내지 않습니다 (로컬 AI 는 사용)`}
       >
         {denied ? "🔒 외부 AI 금지" : "🔓 외부 AI 허용"}

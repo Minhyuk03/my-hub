@@ -73,7 +73,7 @@ function hitsByIds(db: Db, ids: number[]): Map<number, Omit<SearchHit, "snippet"
   if (!ids.length) return new Map();
   const rows = db.$client
     .prepare(
-      `SELECT i.id, i.title, i.path, i.kind, i.ext, i.state, i.no_content_reason AS noContentReason, i.modified_at AS modifiedAt,
+      `SELECT i.id, i.title, i.path, i.kind, i.ext, i.state, i.url, i.no_content_reason AS noContentReason, i.modified_at AS modifiedAt,
               i.source_id AS sourceId, s.name AS sourceName, s.kind AS sourceKind, s.status AS sourceStatus
        FROM items i JOIN sources s ON s.id = i.source_id WHERE i.id IN (${ids.map(() => "?").join(",")})`,
     )

@@ -2,7 +2,6 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import fs from "node:fs";
-import path from "node:path";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
@@ -12,11 +11,11 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { bytes, fullDate, shortPath } from "@/lib/format";
 import { KIND_LABEL, NO_CONTENT_LABEL, SOURCE_KIND_LABEL } from "@/lib/labels";
-import { PATHS } from "@/lib/config";
 import { getDb } from "@/server/db";
 import { isLocalRequest } from "@/server/http/local";
 import { extractText, isExtractable } from "@/server/extract";
 import { resolveItemFile } from "@/server/items/access";
+import { obsidianUrl, webName } from "@/server/items/original";
 import { materialize } from "@/lib/fs/dataless";
 import { getItem } from "@/server/queries";
 import { mainTagOf, tagEmojiMap } from "@/server/graph";
@@ -35,18 +34,9 @@ import { RememberVisit } from "@/components/remember-visit";
 const LANG: Record<string, string> = { ts: "typescript", tsx: "tsx", js: "javascript", jsx: "jsx", mjs: "javascript", cjs: "javascript", py: "python", rb: "ruby", rs: "rust", kt: "kotlin", sh: "bash", zsh: "bash", yml: "yaml", md: "markdown", h: "c", hpp: "cpp" };
 const MAX_PREVIEW = 200_000;
 
-function obsidianUrl(p: string): string | null {
-  const root = PATHS.obsidianVault;
-  if (!p.startsWith(root + "/")) return null;
-  const rel = p.slice(root.length + 1).normalize("NFC").replace(/\.md$/i, "");
-  return `obsidian://open?vault=${encodeURIComponent(path.basename(root))}&file=${encodeURIComponent(rel)}`;
-}
-
 /** 원본 웹 주소에 맞는 버튼 이름 */
 function openLabel(url: string): string {
-  const host = new URL(url).hostname;
-  const name = /notion/.test(host) ? "Notion" : /github/.test(host) ? "GitHub" : /figma/.test(host) ? "Figma" : /claude\.ai/.test(host) ? "claude.ai" : /chatgpt|openai/.test(host) ? "ChatGPT" : "Google";
-  return `${name}에서 열기`;
+  return `${webName(url)}에서 열기`;
 }
 
 export default async function ItemPage({ params, searchParams }: PageProps<"/items/[id]">) {

@@ -28,6 +28,8 @@ export type SearchHit = {
   sourceName: string;
   sourceKind: string;
   sourceStatus: string;
+  /** 웹 원본 주소 (Notion·Google 등) */
+  url: string | null;
   /** 검색어 주변 본문 조각. 하이라이트 위치는 [시작, 끝] 목록 */
   snippet: string;
   highlights: [number, number][];
@@ -75,7 +77,7 @@ export function search(db: Db, query: string, filters: SearchFilters = {}, limit
   const titleScore = terms.map(() => `(instr(lower(i.title), ?) > 0)`).join(" + ");
   const sqlText = `
     WITH cand AS (${parts.join(" INTERSECT ")} LIMIT ${MAX_CANDIDATES})
-    SELECT i.id, i.title, i.path, i.kind, i.ext, i.state, i.no_content_reason AS noContentReason,
+    SELECT i.id, i.title, i.path, i.kind, i.ext, i.state, i.url, i.no_content_reason AS noContentReason,
            i.modified_at AS modifiedAt, i.source_id AS sourceId,
            s.name AS sourceName, s.kind AS sourceKind, s.status AS sourceStatus,
            (${titleScore}) AS ts, count(*) OVER () AS total
@@ -106,6 +108,7 @@ export function search(db: Db, query: string, filters: SearchFilters = {}, limit
     sourceName: row.sourceName,
     sourceKind: row.sourceKind,
     sourceStatus: row.sourceStatus,
+    url: row.url,
     ...makeSnippet(bodies.get(row.id) ?? "", terms),
   }));
   const total = rows[0]?.total ?? 0;
@@ -156,7 +159,7 @@ export function browse(db: Db, filters: SearchFilters, limit = 30, offset = 0): 
   type Row = Omit<SearchHit, "snippet" | "highlights"> & { total: number };
   const rows = db.$client
     .prepare(
-      `SELECT i.id, i.title, i.path, i.kind, i.ext, i.state, i.no_content_reason AS noContentReason,
+      `SELECT i.id, i.title, i.path, i.kind, i.ext, i.state, i.url, i.no_content_reason AS noContentReason,
               i.modified_at AS modifiedAt, i.source_id AS sourceId,
               s.name AS sourceName, s.kind AS sourceKind, s.status AS sourceStatus, count(*) OVER () AS total
        FROM items i JOIN sources s ON s.id = i.source_id

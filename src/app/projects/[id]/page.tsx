@@ -87,7 +87,7 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
       {/* 폼 안에 폼을 넣으면 화면이 깨지므로 저장 폼 밖에 둔다 */}
       <PolicyToggle kind="project" id={p.id} denied={p.externalPolicy === "deny"} />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="space-y-4 md:col-span-2">
           <Card>
             <CardHeader>

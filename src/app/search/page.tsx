@@ -15,6 +15,7 @@ import { markForeground } from "@/server/ai/foreground";
 import { CategoryFilter } from "@/components/category-filter";
 import { Ollama, realOllama } from "@/server/ai/ollama";
 import { getSettings } from "@/server/settings";
+import { originalLink } from "@/server/items/original";
 
 const PAGE = 30;
 
@@ -60,7 +61,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
 
   return (
     // 검색어와 필터를 한 양식으로: 검색어만 고쳐도 필터·검색 방식이 그대로 유지된다
-    <form action="/search" className="grid gap-x-6 gap-y-3 md:grid-cols-[220px_1fr]">
+    <form action="/search" className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-[220px_minmax(0,1fr)]">
       <div className="md:col-start-2 md:row-start-1">
         <Input name="q" defaultValue={q} placeholder="검색어를 입력하세요" />
         <input type="hidden" name="mode" value={mode} />
@@ -130,7 +131,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
             <Link
               key={m}
               href={modeHref(m)}
-              className={`rounded-full border px-2 py-0.5 ${mode === m ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"} ${!hasVectors && m !== "keyword" ? "pointer-events-none opacity-40" : ""}`}
+              className={`rounded-full border px-2 py-0.5 ${mode === m ? "glass-btn-primary" : "glass-btn text-muted-foreground"} ${!hasVectors && m !== "keyword" ? "pointer-events-none opacity-40" : ""}`}
             >
               {label}
             </Link>
@@ -150,7 +151,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
             </p>
             <div className="divide-y">
               {r.hits.map((h) => (
-                <ItemRow key={h.id} item={h}>
+                <ItemRow key={h.id} item={h} open={originalLink(h)}>
                   {"similarity" in h && typeof h.similarity === "number" && !h.highlights.length && (
                     <span className="ml-6 rounded bg-muted px-1.5 text-[10px] text-muted-foreground">뜻이 비슷함 {Math.round(h.similarity * 100)}%</span>
                   )}

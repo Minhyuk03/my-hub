@@ -118,7 +118,7 @@ export default async function AiPage() {
           </p>
           <details>
             <summary className="cursor-pointer text-muted-foreground">세부 설정</summary>
-            <form action={saveAiSettings} className="mt-2 grid max-w-xl gap-2">
+            <form action={saveAiSettings} className="mt-2 grid grid-cols-1 max-w-xl gap-2">
               <label className="flex items-center justify-between gap-2">
                 프로젝트 제안 기준 유사도 (높을수록 엄격)
                 <Input name="threshold" type="number" step="0.01" defaultValue={s.aiProjectThreshold} className="h-8 w-24" />

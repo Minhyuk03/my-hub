@@ -21,7 +21,7 @@ function EmojiPicker({ tag, current, onDone }: { tag: string; current?: string; 
       else setErr(r.message ?? "");
     });
   return (
-    <div className="mt-1 space-y-2 rounded-md border bg-popover p-2 shadow-lg">
+    <div className="mt-1 space-y-2 glass-float rounded-md border bg-popover p-2 shadow-lg">
       <div className="grid grid-cols-7 gap-1">
         {PRESET.map((e) => (
           <button key={e} type="button" onClick={() => save(e)} disabled={pending} className="rounded p-1 text-lg hover:bg-muted">

@@ -180,7 +180,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
         </p>
       </div>
 
-      <div className="grid gap-10 md:grid-cols-[11rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-[11rem_minmax(0,1fr)]">
         <nav aria-label="설정 목차" className="hidden md:block">
           <ol className="sticky top-24 space-y-1 border-l text-sm">
             {toc.map(([id, en, ko], i) => (
@@ -274,7 +274,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
 
           <Section id="connect" label="Connect" title="연결 서비스" desc="모두 읽기 전용입니다. 가져온 문서는 원본 서비스 화면으로 열립니다. 칸마다 연결하는 방법을 순서대로 적어 두었고, 끊긴 칸은 펼쳐져 있습니다.">
             {typeof driveMsg === "string" && <p className="rounded-sm bg-muted px-3 py-2">{driveMsg}</p>}
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Connector
                 id="gdrive"
                 name="Google Drive"
@@ -587,7 +587,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
                 </span>
               ))}
             </p>
-            <form action={saveChatSettings} className="grid gap-3 sm:grid-cols-2">
+            <form action={saveChatSettings} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="flex items-start gap-2 sm:col-span-2">
                 <input type="checkbox" name="externalAiEnabled" defaultChecked={s.externalAiEnabled} className="mt-1" />
                 <span>
@@ -627,7 +627,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
                 <ul className="flex flex-wrap gap-1">
                   {denyRows.map((r) => (
                     <li key={r.k}>
-                      <a href={r.href} className="rounded-full border px-2.5 py-0.5 text-xs hover:bg-muted">
+                      <a href={r.href} className="glass-btn rounded-full border px-2.5 py-0.5 text-xs">
                         {r.label}
                       </a>
                     </li>
@@ -640,7 +640,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           </Section>
 
           <Section id="portfolio" label="Portfolio" title="첫 화면" desc="첫 화면의 자기소개·프로필·프로젝트와 허브의 즐겨찾기는 각 편집 화면에서 바꿉니다.">
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {[
                 { href: "/profile/edit", en: "Edit Profile", ko: "자기소개·경력·프로젝트·사진" },
                 { href: "/home/edit", en: "Edit Hub", ko: "허브 왼쪽 즐겨찾기" },
@@ -692,7 +692,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/setting
           </Section>
 
           <Section id="rules" label="Rules" title="제외 규칙과 동작" desc="숨김 파일·폴더(이름이 .으로 시작)는 항상 제외합니다. 백업 폴더도 자동으로 제외합니다.">
-            <form action={saveSettings} className="grid gap-8 xl:grid-cols-2">
+            <form action={saveSettings} className="grid grid-cols-1 gap-8 xl:grid-cols-2">
               <div className="space-y-4">
                 <label className="block space-y-1">
                   <span className="text-xs text-muted-foreground">제외 폴더 (한 줄에 하나)</span>

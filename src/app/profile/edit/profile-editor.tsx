@@ -220,7 +220,7 @@ export function ProfileEditor({ initial, hubProjects }: { initial: Profile; hubP
     <div className="space-y-8 pb-20">
       <section id="basics" className="space-y-3">
         <h2 className="font-semibold">인적사항</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="space-y-1 text-sm">
             <span className="text-muted-foreground">이름</span>
             <Input id="pf-name" className={inputCls} value={p.name} onChange={(e) => setField("name", e.target.value)} />
@@ -268,7 +268,7 @@ export function ProfileEditor({ initial, hubProjects }: { initial: Profile; hubP
               };
               return (
                 <div key={i} className="space-y-2 rounded-lg border p-3">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {def.fields.map((f) => (
                       <label key={f.key} className={`space-y-1 text-sm ${f.type === "multiline" || f.type === "image" ? "sm:col-span-2" : ""}`}>
                         <span className="text-xs text-muted-foreground">{f.label}</span>
