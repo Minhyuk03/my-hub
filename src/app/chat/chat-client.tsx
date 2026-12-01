@@ -1,6 +1,5 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -112,7 +111,7 @@ function Sources({ citations, pending }: { citations: Citation[]; pending?: bool
   );
 }
 
-/** 말풍선 하나. 내 말은 오른쪽 짙은 풍선, AI 답은 왼쪽 유리 풍선(위에 보낸 이 이름, 옆에 동그란 AI 표시) */
+/** 말풍선 하나. 내 말은 오른쪽 짙은 풍선, AI 답은 왼쪽 유리 풍선(위에 보낸 이 이름) */
 function MessageView({ m, typing }: { m: Msg; typing?: string }) {
   if (m.role === "user")
     return (
@@ -121,10 +120,7 @@ function MessageView({ m, typing }: { m: Msg; typing?: string }) {
       </div>
     );
   return (
-    <div className="flex items-end gap-2">
-      <span aria-hidden className="glass-btn flex size-7 shrink-0 items-center justify-center rounded-full border">
-        <Sparkles className="size-3.5" />
-      </span>
+    <div className="flex">
       <div className="min-w-0 max-w-[88%] pl-2.5">
         <div className="mb-1 flex flex-wrap items-center gap-2 px-1 text-xs text-muted-foreground">
           <span>

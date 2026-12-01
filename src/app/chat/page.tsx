@@ -49,7 +49,7 @@ export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
   ];
   const providers = s.externalAiEnabled ? all : all.filter((p) => p.id === "local");
 
-  // 대화 목록: 최근 5개는 바로, 나머지는 펼쳐서 (넓은 화면은 왼쪽, 좁은 화면은 대화 위)
+  // 대화 목록 (넓은 화면은 왼쪽, 좁은 화면은 대화 위)
   const row = (t: (typeof threads)[number]) => (
     <li key={t.id}>
       <Link href={`/chat?t=${t.id}`} className={`flex items-baseline gap-2 rounded-item border px-3 py-2 ${t.id === tid ? "glass-btn font-medium" : "border-transparent hover:bg-[var(--glass-btn)]"}`} title={t.title}>
@@ -60,16 +60,21 @@ export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
   );
   const recent = threads.slice(0, RECENT_THREADS);
   const older = threads.slice(RECENT_THREADS);
+  const head = (
+    <div className="flex items-center justify-between">
+      <h2 className="text-sm font-semibold">최근 대화</h2>
+      <Link href="/chat" className="text-sm text-primary hover:underline">
+        + 새 대화
+      </Link>
+    </div>
+  );
+  const empty = threads.length === 0 && <li className="px-3 text-muted-foreground">아직 대화가 없습니다.</li>;
+  // 좁은 화면: 대화 위에 최근 5개, 나머지는 펼쳐서
   const history = (
     <div className="glass space-y-2 rounded-panel border p-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold">최근 대화</h2>
-        <Link href="/chat" className="text-sm text-primary hover:underline">
-          + 새 대화
-        </Link>
-      </div>
+      {head}
       <ul className="space-y-0.5 text-sm">
-        {threads.length === 0 && <li className="px-3 text-muted-foreground">아직 대화가 없습니다.</li>}
+        {empty}
         {recent.map(row)}
       </ul>
       {older.length > 0 && (
@@ -83,10 +88,21 @@ export default async function ChatPage({ searchParams }: PageProps<"/chat">) {
       )}
     </div>
   );
+  // 넓은 화면: 왼쪽 판을 질문 칸 아래 끝까지 늘리고, 대화 전부를 그 안에서 굴려 본다
+  const sideHistory = (
+    <div className="glass flex h-full flex-col gap-2 rounded-panel border p-4">
+      {head}
+      <ul className="-mx-1 min-h-0 flex-1 space-y-0.5 overflow-y-auto px-1 text-sm [scrollbar-width:thin]">
+        {empty}
+        {threads.map(row)}
+      </ul>
+    </div>
+  );
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="hidden lg:sticky lg:top-20 lg:block lg:self-start">{history}</aside>
+      {/* 위는 메뉴 아래(top-20), 아래는 질문 칸과 같은 자리(bottom-3)에서 끝난다 */}
+      <aside className="hidden lg:sticky lg:top-20 lg:block lg:h-[calc(100dvh-5.75rem)] lg:self-start">{sideHistory}</aside>
       <ChatClient
         history={history}
         key={thread?.id ?? `new-${JSON.stringify(scope)}`}
