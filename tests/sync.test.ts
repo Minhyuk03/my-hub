@@ -22,6 +22,22 @@ describe("동기화 규칙 (5장)", () => {
     expect(names).toEqual(["사진.png", "회의록.md"]);
   });
 
+  it("바뀌지 않은 파일도 비어 있는 폴더 연결은 다음 스캔에서 채운다", async () => {
+    const db = testDb();
+    const root = tmpDir();
+    const f = write(root, "코드/scripts/run.py", "print(1)");
+    const src = addSource(db, root);
+    await runScan(db, src.id, deps());
+    const it0 = itemByPath(db, f)!;
+    expect(it0.folderId).not.toBeNull();
+    // 폴더 기록보다 파일을 먼저 본 경우처럼 연결을 비운다
+    db.update(items).set({ folderId: null }).where(eq(items.id, it0.id)).run();
+    await runScan(db, src.id, deps());
+    const it1 = itemByPath(db, f)!;
+    expect(it1.folderId).toBe(it0.folderId);
+    expect(it1.modifiedAt).toBe(it0.modifiedAt);
+  });
+
   it("NFD 한글 파일 이름도 NFC 검색어로 찾는다", async () => {
     const db = testDb();
     const root = tmpDir();

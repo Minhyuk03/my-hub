@@ -2,7 +2,6 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import fs from "node:fs";
-import path from "node:path";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
@@ -12,11 +11,11 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { bytes, fullDate, shortPath } from "@/lib/format";
 import { KIND_LABEL, NO_CONTENT_LABEL, SOURCE_KIND_LABEL } from "@/lib/labels";
-import { PATHS } from "@/lib/config";
 import { getDb } from "@/server/db";
 import { isLocalRequest } from "@/server/http/local";
 import { extractText, isExtractable } from "@/server/extract";
 import { resolveItemFile } from "@/server/items/access";
+import { obsidianUrl, webName } from "@/server/items/original";
 import { materialize } from "@/lib/fs/dataless";
 import { getItem } from "@/server/queries";
 import { mainTagOf, tagEmojiMap } from "@/server/graph";
@@ -35,18 +34,9 @@ import { RememberVisit } from "@/components/remember-visit";
 const LANG: Record<string, string> = { ts: "typescript", tsx: "tsx", js: "javascript", jsx: "jsx", mjs: "javascript", cjs: "javascript", py: "python", rb: "ruby", rs: "rust", kt: "kotlin", sh: "bash", zsh: "bash", yml: "yaml", md: "markdown", h: "c", hpp: "cpp" };
 const MAX_PREVIEW = 200_000;
 
-function obsidianUrl(p: string): string | null {
-  const root = PATHS.obsidianVault;
-  if (!p.startsWith(root + "/")) return null;
-  const rel = p.slice(root.length + 1).normalize("NFC").replace(/\.md$/i, "");
-  return `obsidian://open?vault=${encodeURIComponent(path.basename(root))}&file=${encodeURIComponent(rel)}`;
-}
-
 /** 원본 웹 주소에 맞는 버튼 이름 */
 function openLabel(url: string): string {
-  const host = new URL(url).hostname;
-  const name = /notion/.test(host) ? "Notion" : /github/.test(host) ? "GitHub" : /figma/.test(host) ? "Figma" : /claude\.ai/.test(host) ? "claude.ai" : /chatgpt|openai/.test(host) ? "ChatGPT" : "Google";
-  return `${name}에서 열기`;
+  return `${webName(url)}에서 열기`;
 }
 
 export default async function ItemPage({ params, searchParams }: PageProps<"/items/[id]">) {
@@ -88,10 +78,10 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
       <div className="space-y-3">
         {item.previewText?.startsWith("https://") && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.previewText} alt={item.title} className="max-h-[60vh] max-w-full rounded-md border" referrerPolicy="no-referrer" />
+          <img src={item.previewText} alt={item.title} className="max-h-[60vh] max-w-full rounded-item border" referrerPolicy="no-referrer" />
         )}
         {body ? (
-          <pre className="overflow-x-auto whitespace-pre-wrap rounded-md bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>
+          <pre className="overflow-x-auto whitespace-pre-wrap rounded-item bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>
         ) : (
           <p className="text-sm text-muted-foreground">내용 텍스트는 가져오지 않았습니다. (설정 → Figma 에서 켤 수 있음)</p>
         )}
@@ -127,13 +117,13 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
     );
   } else if (item.kind === "image" && item.ext !== "nef") {
     // eslint-disable-next-line @next/next/no-img-element
-    preview = <img src={fileUrl} alt={item.title} className="max-h-[70vh] max-w-full rounded-md" />;
+    preview = <img src={fileUrl} alt={item.title} className="max-h-[70vh] max-w-full rounded-item" />;
   } else if (item.kind === "video") {
-    preview = <video src={fileUrl} controls className="max-h-[70vh] max-w-full rounded-md" />;
+    preview = <video src={fileUrl} controls className="max-h-[70vh] max-w-full rounded-item" />;
   } else if (item.kind === "audio") {
     preview = <audio src={fileUrl} controls />;
   } else if (item.kind === "pdf") {
-    preview = <iframe src={fileUrl} title={item.title} className="h-[75vh] w-full rounded-md border" />;
+    preview = <iframe src={fileUrl} title={item.title} className="h-[75vh] w-full rounded-item border" />;
   } else if (item.state === "cloud_only" && !body) {
     preview = (
       <p className="text-sm text-muted-foreground">
@@ -152,9 +142,9 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
       lang: LANG[item.ext] ?? item.ext,
       themes: { light: "github-light", dark: "github-dark" },
     }).catch(() => null);
-    preview = html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <pre className="overflow-x-auto rounded-md bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
+    preview = html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <pre className="overflow-x-auto rounded-item bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
   } else if (body) {
-    preview = <pre className="overflow-x-auto whitespace-pre-wrap rounded-md bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
+    preview = <pre className="overflow-x-auto whitespace-pre-wrap rounded-item bg-muted p-4 text-sm">{body.slice(0, MAX_PREVIEW)}</pre>;
   } else {
     preview = <p className="text-sm text-muted-foreground">{item.noContentReason ? NO_CONTENT_LABEL[item.noContentReason] : "미리보기할 내용이 없습니다."}</p>;
   }

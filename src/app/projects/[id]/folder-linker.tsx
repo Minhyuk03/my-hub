@@ -46,7 +46,7 @@ export function FolderLinker({ projectId }: { projectId: number }) {
         <ul className="max-h-64 space-y-1 overflow-y-auto">
           {results.map((f) => (
             <li key={f.id}>
-              <button type="button" onClick={() => link(f.id)} disabled={pending} className="w-full rounded px-2 py-1 text-left hover:bg-muted">
+              <button type="button" onClick={() => link(f.id)} disabled={pending} className="w-full rounded-item px-2 py-1 text-left hover:bg-muted">
                 <span className="flex items-center gap-2">
                   <SourceIcon kind={f.sourceKind} />
                   <span className="truncate font-medium">{f.name}</span>

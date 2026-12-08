@@ -13,7 +13,6 @@ const LABELS: [string, string][] = [
   ["/projects", "PARA"],
   ["/graph", "Graph"],
   ["/chat", "AI Chat"],
-  ["/ai-code", "AI Code"],
   ["/ai", "AI"],
   ["/settings", "Settings"],
   ["/status", "Status"],
@@ -39,7 +38,7 @@ export function PageLabel() {
 export function SiteFooter({ brand, links }: { brand: string; links: { href: string; label: string }[] }) {
   if (usePathname() === "/") return null;
   return (
-    <footer className="mt-16 bg-[var(--footer)] text-sm text-white/65">
+    <footer className="mt-16 bg-[var(--footer)]/75 text-sm text-white/65">
       <div className="mx-auto flex max-w-6xl flex-wrap items-start gap-x-16 gap-y-6 px-4 py-10">
         <div className="space-y-2">
           <Link href="/" className="text-lg font-normal tracking-[0.3em] text-white">

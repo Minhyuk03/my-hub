@@ -38,7 +38,7 @@ export default async function StatusPage() {
       </div>
 
       {(backup.error || backup.stale) && (
-        <div role="alert" className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm">
+        <div role="alert" className="rounded-panel border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm">
           <p className="font-medium text-destructive">
             {backup.lastAt ? `마지막 백업이 ${relTime(backup.lastAt)}입니다.` : "백업이 아직 없습니다."} 아래 DB 백업에서 “지금 백업”을 눌러 보세요.
           </p>
@@ -50,7 +50,7 @@ export default async function StatusPage() {
         </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {srcs.map((s) => {
           const pct = s.job?.total ? Math.min(100, Math.round((s.job.processed / s.job.total) * 100)) : null;
           return (

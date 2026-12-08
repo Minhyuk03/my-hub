@@ -21,10 +21,10 @@ function EmojiPicker({ tag, current, onDone }: { tag: string; current?: string; 
       else setErr(r.message ?? "");
     });
   return (
-    <div className="mt-1 space-y-2 rounded-md border bg-popover p-2 shadow-lg">
+    <div className="mt-1 space-y-2 glass-float rounded-panel border bg-popover p-2 shadow-lg">
       <div className="grid grid-cols-7 gap-1">
         {PRESET.map((e) => (
-          <button key={e} type="button" onClick={() => save(e)} disabled={pending} className="rounded p-1 text-lg hover:bg-muted">
+          <button key={e} type="button" onClick={() => save(e)} disabled={pending} className="rounded-item p-1 text-lg hover:bg-muted">
             {e}
           </button>
         ))}
@@ -34,7 +34,7 @@ function EmojiPicker({ tag, current, onDone }: { tag: string; current?: string; 
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="직접 입력 (⌃⌘Space)"
-          className="h-7 w-full rounded border bg-background px-2 text-sm"
+          className="h-7 w-full rounded-full field border px-3 text-sm"
           maxLength={16}
         />
         <Button size="sm" className="h-7" onClick={() => save(value)} disabled={pending}>
@@ -66,7 +66,7 @@ function TagPane({ tags, onChange }: { tags: TagMain[]; onChange: () => void }) 
       {!tags.length && <p className="text-muted-foreground">색인된 태그가 없습니다.</p>}
       {tags.map((t) => (
         <div key={t.name}>
-          <div className="flex items-center gap-1 rounded px-1 py-0.5 hover:bg-muted">
+          <div className="flex items-center gap-1 rounded-item px-1 py-0.5 hover:bg-muted">
             <button type="button" onClick={() => setOpen(open === t.name ? null : t.name)} className={`text-muted-foreground ${t.children.length ? "" : "invisible"}`} aria-label="하위 태그">
               <ChevronRight className={`size-3.5 transition-transform ${open === t.name ? "rotate-90" : ""}`} />
             </button>
@@ -90,7 +90,7 @@ function TagPane({ tags, onChange }: { tags: TagMain[]; onChange: () => void }) 
           )}
           {open === t.name &&
             t.children.map((c) => (
-              <a key={c.name} href={`/search?tag=${encodeURIComponent(c.name)}`} className="flex items-center gap-1 rounded py-0.5 pl-12 pr-1 hover:bg-muted">
+              <a key={c.name} href={`/search?tag=${encodeURIComponent(c.name)}`} className="flex items-center gap-1 rounded-item py-0.5 pl-12 pr-1 hover:bg-muted">
                 <span className="flex-1 truncate">{c.name.slice(t.name.length + 1)}</span>
                 <span className="text-xs text-muted-foreground">{c.count}</span>
               </a>
@@ -172,7 +172,7 @@ export function GraphClient({ tags, projects }: { tags: TagMain[]; projects: { i
           ))}
           <label className="flex items-center gap-2">
             색 기준
-            <select value={opts.color} onChange={(e) => setOpts((o) => ({ ...o, color: e.target.value as GraphOptionsState["color"] }))} className="h-7 rounded border bg-background px-1">
+            <select value={opts.color} onChange={(e) => setOpts((o) => ({ ...o, color: e.target.value as GraphOptionsState["color"] }))} className="h-7 rounded-full glass-btn border px-2">
               <option value="folder">최상위 폴더</option>
               <option value="tag">메인 태그</option>
               <option value="source">소스</option>
@@ -181,7 +181,7 @@ export function GraphClient({ tags, projects }: { tags: TagMain[]; projects: { i
           {projects.length > 0 && (
             <label className="flex items-center gap-2">
               범위
-              <select value={opts.project} onChange={(e) => setOpts((o) => ({ ...o, project: e.target.value }))} className="h-7 max-w-44 rounded border bg-background px-1">
+              <select value={opts.project} onChange={(e) => setOpts((o) => ({ ...o, project: e.target.value }))} className="h-7 max-w-44 rounded-full glass-btn border px-2">
                 <option value="">전체</option>
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>

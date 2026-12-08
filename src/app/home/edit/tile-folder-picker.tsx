@@ -43,7 +43,7 @@ export function TileFolderPicker() {
                     setQ("");
                   })
                 }
-                className="w-full rounded px-2 py-1 text-left hover:bg-muted"
+                className="w-full rounded-item px-2 py-1 text-left hover:bg-muted"
               >
                 <span className="flex items-center gap-2 text-sm">
                   <SourceIcon kind={f.sourceKind} />

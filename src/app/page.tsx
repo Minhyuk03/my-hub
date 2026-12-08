@@ -17,7 +17,7 @@ import { ConfirmSubmit } from "./settings/confirm-submit";
 // → About → Profile → Project 사진 격자 → 검은 연락처 띠. 글꼴·색은 layout.tsx·globals.css 공통 (--taupe, --footer).
 
 /** 사진 위에 떠 있는 반투명 판 (흐린 사진이 비쳐 보임) */
-const panel = "rounded-sm bg-background/80 p-6 shadow-2xl backdrop-blur-md sm:p-10";
+const panel = "rounded-panel bg-background/80 p-6 shadow-2xl backdrop-blur-md sm:p-10";
 
 /** 한 화면 = 한 섹션: 스크롤하면 다음 섹션이 화면 가운데로 딱 맞춰 온다 (hero-fx 가 이 페이지에서만 스냅을 켬).
  * 화면보다 긴 섹션(휴대폰의 Project 등)은 그 안에서 그대로 스크롤된다 */
@@ -76,7 +76,7 @@ function shortUrl(url: string) {
 /** SNS 카드 목록: 첫 글자 동그라미 · 이름 · 짧은 주소 · ↗ (누르면 새 탭) */
 function SnsList({ sns }: { sns: Profile["sns"] }) {
   return (
-    <ul className="grid gap-2">
+    <ul className="grid grid-cols-1 gap-2">
       {sns.map((s, i) => {
         const href = linkHref(s.url);
         const name = s.title || shortUrl(s.url);
@@ -90,7 +90,7 @@ function SnsList({ sns }: { sns: Profile["sns"] }) {
             {href && <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />}
           </>
         );
-        const box = "flex items-center gap-3 rounded-sm border bg-background/60 px-3 py-2.5";
+        const box = "flex items-center gap-3 rounded-item border bg-background/60 px-3 py-2.5";
         return (
           <li key={i}>
             {href ? (
@@ -194,7 +194,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/">) {
           {hero ? <CoverImage src={hero} position={heroPos} className="size-full" /> : <div className="size-full bg-gradient-to-br from-neutral-500 via-neutral-700 to-neutral-900" />}
         </div>
         <div className="absolute inset-0 -z-10 bg-black/35" />
-        <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-4 pt-32 pb-16 md:grid-cols-[1fr_22rem]" style={heroTextStyle}>
+        <div className="mx-auto grid grid-cols-1 min-h-[100svh] max-w-6xl items-center gap-10 px-4 pt-32 pb-16 md:grid-cols-[1fr_22rem]" style={heroTextStyle}>
           <div className="space-y-5">
             <h1 className="text-4xl leading-tight font-light text-balance sm:text-5xl">{p.name || "이름을 적어 주세요"}</h1>
             <p className="max-w-[40ch] text-base leading-relaxed text-white/90">{p.headline || "한 줄 소개를 적어 주세요"}</p>
@@ -251,7 +251,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/">) {
             {/* About: 가운데 제목, 왼쪽 사진 · 오른쪽 이름·소개·연락처·SNS (Profile·Project 와 같은 판) */}
             <section className={`${panel} space-y-12`}>
               <Title id="about" en="About me" ko="자기소개" />
-              <div className="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+              <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
                 <Photo src={photo} pos={photoPos} hint="프로필 사진 넣기" className="mx-auto aspect-[3/4] w-full max-w-72 shadow-lg md:mx-0" />
                 <div className="min-w-0 space-y-8">
                   <div className="space-y-2">
@@ -266,7 +266,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/">) {
                   ) : (
                     <Empty to="about">자기소개를 3~5문장으로 적어 주세요</Empty>
                   )}
-                  <div className="grid gap-x-10 gap-y-8 border-t pt-8 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-x-10 gap-y-8 border-t pt-8 lg:grid-cols-2">
                     <Block title="Contact" to="links" empty={!p.links.length}>
                       <ul className="space-y-1.5 text-sm">
                         {p.links.map((l, i) => {
@@ -300,7 +300,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/">) {
           <div data-snap className={slide}>
             <section className={`${panel} space-y-14`}>
               <Title id="profile" en="Profile" ko="교육 · 경력 · 스킬" />
-              <div className="grid gap-x-12 gap-y-14 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-3">
                 <Block title="Education" to="education" empty={!p.education.length}>
                   <ul className="space-y-5 text-sm">
                     {p.education.map((e, i) => (
@@ -407,7 +407,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/">) {
                   <Empty to="projects">아래 허브 프로젝트에서 고르거나 편집에서 추가하세요</Empty>
                 </p>
               )}
-              <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                 {shown.map((w, i) => {
                   const href = w.hub ? `/projects/${w.hub.id}` : linkHref(w.url) || "/profile/edit#projects";
                   const external = !w.hub && !!linkHref(w.url);
@@ -457,7 +457,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/">) {
               {candidates.length > 0 && (
                 <details className="mx-auto max-w-3xl border-t pt-4 text-sm" open={!p.projects.length}>
                   <summary className="cursor-pointer text-center text-muted-foreground">허브 프로젝트에서 고르기 ({candidates.length})</summary>
-                  <ul className="mt-4 grid gap-1 sm:grid-cols-2">
+                  <ul className="mt-4 grid grid-cols-1 gap-1 sm:grid-cols-2">
                     {candidates.map((c) => (
                       <li key={c.id} className="flex items-center gap-2">
                         <Link href={`/projects/${c.id}`} className="min-w-0 flex-1 truncate hover:underline">

@@ -13,13 +13,12 @@ Mac mini 에서 상시 실행되고, 노트북·아이폰에서는 Tailscale 로
 | 기능 | 내용 |
 |---|---|
 | 통합 검색 | ⌘K 어디서든. 소스·형식·날짜·프로젝트·태그 필터. 키워드 / 의미 / 섞어서 |
-| 홈 | 즐겨찾기 타일, 북마크 바, 아래 서랍에 일정(Mac 캘린더)·이어서 작업하기·최근 수정 |
+| 허브 | 파일 탐색 화면. 왼쪽에 즐겨찾기·분류·소스 폴더, 가운데에 최근 수정 파일, 오른쪽에 미리보기 또는 일정(Mac 캘린더)·이어서 작업하기 |
 | 항목 보기 | 미리보기(MD·PDF·이미지·코드), 원본 다운로드, Obsidian·Google·Notion 에서 열기, Finder 에서 보기(Mac mini 본인만) |
 | 프로젝트 | 폴더 단위 연결, 이름이 비슷한 폴더 묶기 제안, Obsidian `1. Projects` 가져오기, 쉬고 있는 프로젝트 알림 |
 | 그래프 | Obsidian 처럼 노트·위키링크·태그를 점과 선으로. 태그 있는 모든 파일, AI 제안 태그(점선)까지 |
 | 로컬 AI 정리 | 태그·요약·프로젝트 제안, Obsidian PARA 정리 제안. **모두 제안이고, 수락해야 적용** |
-| AI 채팅 | 전체·프로젝트·문서 범위, 출처 번호와 답할 때의 원문 보관, 요약·현황 정리·할 일 뽑기 |
-| AI 코드 | Mac mini 에서 Codex·Claude Code 로 저장소 코드 수정, 검사 버튼, 스테이징한 것만 커밋 ([자세히](docs/ai-code.md)) |
+| AI 채팅 | 전체·프로젝트·문서 범위, 출처 번호와 답할 때의 원문 보관, 요약·현황 정리 |
 | 외부 전송 금지 🔒 | 소스·폴더·프로젝트·항목 단위. 서버가 강제하고, 보낸 내용은 기록 |
 | 중복 파일 | 내용이 같은 파일을 묶어 보여 주기만 합니다 (지우지 않음) |
 | 동기화 상태 | 소스별 진행률·오류·재시도, 외장 디스크, 백업 |
@@ -36,13 +35,13 @@ Mac mini 에서 상시 실행되고, 노트북·아이폰에서는 Tailscale 로
 | GitHub | Fine-grained PAT (읽기 전용) | README·최근 커밋·이슈·PR |
 | Figma | 개인 액세스 토큰 | 팀·프로젝트 등록 방식 (선택) |
 | AI 대화 기록 | Claude Code 세션, claude.ai·ChatGPT 내보내기 파일 | 비밀 값은 가린 뒤 저장, 외부 AI 전송 기본 금지 |
-| Mac 캘린더 | EventKit 도우미 앱 | 홈에 일정만 표시 (검색·AI 에는 넣지 않음) |
+| Mac 캘린더 | EventKit 도우미 앱 | 허브에 일정만 표시 (검색·AI 에는 넣지 않음) |
 
 추출하는 문서 형식: Markdown, 텍스트, 코드, PDF, DOCX, HWPX, PPTX, XLSX, Jupyter 노트북. 이미지·영상은 정보만 저장합니다.
 
 ## 기술 스택
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · SQLite (better-sqlite3, Drizzle, FTS5, sqlite-vec) · Ollama (`bge-m3` 임베딩, `gemma3:4b` 대화, `exaone3.5:2.4b` 태그) · launchd · Tailscale · Vitest
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · SQLite (better-sqlite3, Drizzle, FTS5, sqlite-vec) · Ollama (`bge-m3` 임베딩, `gemma4:e4b` 대화·태그) · launchd · Tailscale · Vitest
 
 ## 요구 사항
 
@@ -85,7 +84,7 @@ npm run service:install                              # 빌드 → DB 준비 → 
    ```
 4. (AI 기능) Ollama 를 설치하고 모델을 받습니다:
    ```bash
-   ollama pull bge-m3 && ollama pull gemma3:4b && ollama pull exaone3.5:2.4b
+   ollama pull bge-m3 && ollama pull gemma4:e4b
    ```
    그다음 AI 정리 화면에서 켭니다.
 

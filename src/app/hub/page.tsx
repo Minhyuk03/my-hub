@@ -1,4 +1,4 @@
-import { Clock, Download, ExternalLink, Folder, FolderKanban, FolderOpen, Pencil, Star } from "lucide-react";
+import { Clock, Download, ExternalLink, Folder, FolderKanban, FolderOpen, Folders, Pencil, Star } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { eq } from "drizzle-orm";
@@ -8,7 +8,7 @@ import { SourceIcon } from "@/components/hub-ui";
 import { buttonVariants } from "@/components/ui/button";
 import { bytes, fullDate, relTime, shortPath } from "@/lib/format";
 import { KIND_LABEL } from "@/lib/labels";
-import { categoryCounts, folderTrail, folderTree, listFiles, type Place, type Sort } from "@/server/browse";
+import { categoryCounts, folderTrail, folderTree, listEntries, type Place, type Sort } from "@/server/browse";
 import type { CalendarSnapshot } from "@/server/calendar";
 import { CATEGORIES, CATEGORY_LABEL, type Category } from "@/server/category-labels";
 import { driveExpiry } from "@/server/connectors/gdrive/client";
@@ -30,7 +30,7 @@ const side = "text-[11px] font-normal uppercase tracking-[0.25em] text-primary";
 
 function SideLink({ href, active, icon, label, count }: { href: string; active: boolean; icon: React.ReactNode; label: string; count?: number }) {
   return (
-    <Link href={href} className={`flex items-center gap-2 rounded-sm px-2 py-1 text-sm ${active ? "bg-primary/10" : "text-foreground/80 hover:bg-muted"}`} aria-current={active ? "page" : undefined}>
+    <Link href={href} className={`flex items-center gap-2 rounded-item px-2 py-1 text-sm ${active ? "bg-primary/10" : "text-foreground/80 hover:bg-muted"}`} aria-current={active ? "page" : undefined}>
       {icon}
       <span className="truncate">{label}</span>
       {count != null && <span className="ml-auto text-[11px] tabular-nums text-muted-foreground">{count.toLocaleString()}</span>}
@@ -49,15 +49,26 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
   const folderId = Number(one("f")) || null;
   const cat = (CATEGORIES as readonly string[]).includes(one("c")) ? (one("c") as Category) : null;
   const tag = one("t") || null;
-  const place: Place = folderId ? { kind: "folder", id: folderId } : cat ? { kind: "category", category: cat } : tag ? { kind: "tag", tag } : { kind: "recent" };
   const sort: Sort = one("sort") in SORTS ? (one("sort") as Sort) : "date";
   const page = Math.max(1, Number(one("page")) || 1);
   const itemId = Number(one("item")) || null;
 
-  const tree = folderTree(db);
+  const tree = folderTree(db, s.folderGroups);
   const trail = folderId ? folderTrail(tree.nodes, folderId) : [];
   const subfolders = folderId ? tree.nodes.filter((n) => n.parentId === folderId) : [];
-  const list = listFiles(db, place, { sort, limit: PAGE, offset: (page - 1) * PAGE });
+  // 폴더 묶기: 가상 폴더면 묶인 파일만, 실제 폴더면 가상 폴더로 옮겨 간 파일은 빼고
+  const place: Place = folderId
+    ? folderId < 0
+      ? { kind: "folder", id: folderId, only: tree.nodes.find((n) => n.id === folderId)?.items ?? [] }
+      : { kind: "folder", id: folderId, hide: subfolders.flatMap((n) => n.items ?? []) }
+    : cat
+      ? { kind: "category", category: cat }
+      : tag
+        ? { kind: "tag", tag }
+        : { kind: "recent" };
+  const list = listEntries(db, place, tree, { sort, limit: PAGE, offset: (page - 1) * PAGE });
+  const groupCount = list.entries.filter((e) => e.type === "group").length;
+  const virtualFolder = folderId != null && folderId < 0;
   const cats = categoryCounts(db);
   const favorites = tiles(db).filter((t) => t.kind !== "url");
   const working = activeProjects(db, 6);
@@ -78,7 +89,7 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
     }
     return `/hub${u.size ? `?${u}` : ""}`;
   };
-  const itemHref = Object.fromEntries(list.rows.map((r) => [r.id, here({ item: r.id })]));
+  const itemHref = Object.fromEntries(list.entries.flatMap((r) => (r.type === "file" ? [[r.id, here({ item: r.id })]] : [])));
   const title =
     place.kind === "folder" ? (trail.at(-1)?.name ?? "폴더") : place.kind === "category" ? CATEGORY_LABEL[place.category] : place.kind === "tag" ? `#${place.tag}` : "최근 30일 수정";
 
@@ -133,16 +144,16 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
   return (
     <div className="space-y-4">
       {driveNotice && (
-        <Link href="/settings#gdrive" className="block rounded-sm bg-amber-500/15 px-3 py-2 text-sm hover:bg-amber-500/25">
+        <Link href="/settings#gdrive" className="block rounded-item bg-amber-500/15 px-3 py-2 text-sm hover:bg-amber-500/25">
           {driveNotice} → 설정에서 다시 연결
         </Link>
       )}
-      <div className="grid gap-6 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)_19rem]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)_19rem]">
         {/* 왼쪽: 넓은 화면에서는 붙어 있고, 좁은 화면에서는 접어 둔다 */}
         <aside className="hidden md:block">
           <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pr-1">{sidebar}</div>
         </aside>
-        <details className="rounded-sm border p-3 md:hidden">
+        <details className="rounded-panel border p-3 md:hidden">
           <summary className="cursor-pointer text-sm">위치 고르기 · {title}</summary>
           <div className="mt-4">{sidebar}</div>
         </details>
@@ -165,17 +176,19 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h1 className="text-2xl font-light">{title}</h1>
               <span className="text-xs text-muted-foreground">
-                파일 {list.total.toLocaleString()}개{place.kind === "folder" && subfolders.length > 0 && ` · 폴더 ${subfolders.length}개`}
+                파일 {list.files.toLocaleString()}개{place.kind === "folder" && subfolders.length > 0 && ` · 폴더 ${subfolders.length}개`}
+                {groupCount > 0 && " · 코드·데이터는 폴더로 묶음"}
               </span>
               <span className="ml-auto flex gap-1 text-xs">
                 {(Object.keys(SORTS) as Sort[]).map((k) => (
-                  <Link key={k} href={here({ sort: k === "date" ? null : k, page: null })} scroll={false} className={`rounded-full border px-2 py-0.5 ${k === sort ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}>
+                  <Link key={k} href={here({ sort: k === "date" ? null : k, page: null })} scroll={false} className={`rounded-full border px-2 py-0.5 ${k === sort ? "glass-btn-primary" : "glass-btn text-muted-foreground"}`}>
                     {SORTS[k]}
                   </Link>
                 ))}
               </span>
             </div>
-            {place.kind === "folder" && (
+            {virtualFolder && <p className="text-xs text-muted-foreground">이름이 비슷한 폴더를 허브에서만 묶어 보여 줍니다 (원본은 그대로). 묶는 규칙은 설정 › 폴더 묶기에서 바꿉니다.</p>}
+            {place.kind === "folder" && !virtualFolder && (
               <p className="flex flex-wrap gap-3 text-xs">
                 <Link href={`/folders/${folderId}`} className="text-muted-foreground hover:text-foreground hover:underline">
                   폴더 화면 (프로젝트 연결·즐겨찾기·Finder)
@@ -191,8 +204,8 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
               {subfolders.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/hub?f=${d.id}`} className="flex items-center gap-2 rounded-sm border px-2.5 py-2 text-sm hover:bg-muted">
-                    <Folder className="size-4 shrink-0 text-primary/70" />
+                  <Link href={`/hub?f=${d.id}`} title={d.name} className="flex items-center gap-2 rounded-item border px-2.5 py-2 text-sm hover:bg-muted">
+                    {d.virtual ? <Folders className="size-4 shrink-0 text-primary/70" /> : <Folder className="size-4 shrink-0 text-primary/70" />}
                     <span className="truncate">{d.name}</span>
                     <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">{d.total.toLocaleString()}</span>
                   </Link>
@@ -201,7 +214,7 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
             </ul>
           )}
 
-          <FileList rows={list.rows} selected={itemId} itemHref={itemHref} />
+          <FileList entries={list.entries} fold={place.kind === "folder"} selected={itemId} itemHref={itemHref} />
 
           {list.total > PAGE && (
             <div className="flex items-center gap-3 text-sm">
@@ -235,17 +248,17 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
                   </Link>
                 </div>
                 {item.item.state === "cloud_only" ? (
-                  <div className="rounded-sm bg-muted p-3 text-xs text-muted-foreground">iCloud 에만 있는 파일입니다. &ldquo;열기&rdquo;를 누르면 이 Mac 으로 내려받아 보여 줍니다.</div>
+                  <div className="rounded-item bg-muted p-3 text-xs text-muted-foreground">iCloud 에만 있는 파일입니다. &ldquo;열기&rdquo;를 누르면 이 Mac 으로 내려받아 보여 줍니다.</div>
                 ) : item.item.kind === "image" ? (
                   CLOUD.has(item.source.kind) ? (
-                    <div className="flex aspect-video items-center justify-center rounded-sm bg-muted text-xs text-muted-foreground">클라우드 사진은 열어서 보세요</div>
+                    <div className="flex aspect-video items-center justify-center rounded-item bg-muted text-xs text-muted-foreground">클라우드 사진은 열어서 보세요</div>
                   ) : (
-                    <CoverImage src={`/api/items/${item.item.id}/file`} alt={item.item.title} className="max-h-72 w-full rounded-sm bg-muted object-contain" />
+                    <CoverImage src={`/api/items/${item.item.id}/file`} alt={item.item.title} className="max-h-72 w-full rounded-item bg-muted object-contain" />
                   )
                 ) : item.body ? (
-                  <p className="max-h-72 overflow-hidden rounded-sm bg-muted/60 p-3 text-xs leading-5 whitespace-pre-wrap text-muted-foreground">{item.body.slice(0, 1200)}</p>
+                  <p className="max-h-72 overflow-hidden rounded-item bg-muted/60 p-3 text-xs leading-5 whitespace-pre-wrap text-muted-foreground">{item.body.slice(0, 1200)}</p>
                 ) : (
-                  <p className="rounded-sm bg-muted/60 p-3 text-xs text-muted-foreground">미리 볼 글이 없습니다.</p>
+                  <p className="rounded-item bg-muted/60 p-3 text-xs text-muted-foreground">미리 볼 글이 없습니다.</p>
                 )}
                 <dl className="grid grid-cols-[4rem_1fr] gap-x-2 gap-y-1 text-xs">
                   <dt className="text-muted-foreground">종류</dt>
@@ -263,7 +276,7 @@ export default async function HubPage({ searchParams }: PageProps<"/hub">) {
                       <dt className="text-muted-foreground">태그</dt>
                       <dd className="flex flex-wrap gap-1">
                         {item.tags.map((t) => (
-                          <Link key={t} href={`/hub?t=${encodeURIComponent(t)}`} className="rounded-sm bg-muted px-1.5 hover:underline">
+                          <Link key={t} href={`/hub?t=${encodeURIComponent(t)}`} className="rounded-full bg-muted px-1.5 hover:underline">
                             #{t}
                           </Link>
                         ))}

@@ -1,6 +1,7 @@
-import { BookOpen, Cloud, GitBranch, MessagesSquare, PenTool, FileCode, FileImage, FileText, Folder, HardDrive, NotebookPen, Triangle } from "lucide-react";
+import { BookOpen, Cloud, ExternalLink, GitBranch, MessagesSquare, PenTool, FileCode, FileImage, FileText, Folder, HardDrive, NotebookPen, Triangle } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import type { OriginalLink } from "@/server/items/original";
 import { displayState, SOURCE_KIND_LABEL, SOURCE_STATUS_LABEL } from "@/lib/labels";
 import { relTime, shortPath } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ export function Highlighted({ text, ranges }: { text: string; ranges: [number, n
   ranges.forEach(([s, e], i) => {
     if (s > pos) parts.push(text.slice(pos, s));
     parts.push(
-      <mark key={i} className="rounded-sm bg-yellow-200 px-0.5 text-foreground dark:bg-yellow-700/60">
+      <mark key={i} className="rounded-xs bg-yellow-200 px-0.5 text-foreground dark:bg-yellow-700/60">
         {text.slice(s, e)}
       </mark>,
     );
@@ -63,17 +64,36 @@ export type ItemRowData = {
   noContentReason?: string | null;
 };
 
-export function ItemRow({ item, children }: { item: ItemRowData; children?: React.ReactNode }) {
+export function ItemRow({ item, open, children }: { item: ItemRowData; open?: OriginalLink | null; children?: React.ReactNode }) {
+  // 줄 전체가 상세 페이지 링크(after: 로 덮음). 원본 열기 링크는 그 위에 따로 놓는다 (링크 안에 링크를 넣지 않게)
   return (
-    <Link href={`/items/${item.id}`} className="block rounded-md px-2 py-2 hover:bg-muted">
+    <div className="relative rounded-item px-2 py-2 hover:bg-muted">
       <div className="flex items-center gap-2">
         <SourceIcon kind={item.sourceKind} />
-        <span className="truncate font-medium">{item.title}</span>
+        <Link href={`/items/${item.id}`} className="truncate font-medium after:absolute after:inset-0 after:content-['']">
+          {item.title}
+        </Link>
         <StateBadge state={item.state} sourceStatus={item.sourceStatus} noContentReason={item.noContentReason} />
-        <span className="ml-auto shrink-0 text-xs text-muted-foreground">{relTime(item.modifiedAt)}</span>
+        {open && <OpenOriginal link={open} className="relative z-10 ml-auto" />}
+        <span className={`${open ? "" : "ml-auto "}shrink-0 text-xs text-muted-foreground`}>{relTime(item.modifiedAt)}</span>
       </div>
       <div className="truncate pl-6 text-xs text-muted-foreground">{shortPath(item.path)}</div>
       {children}
-    </Link>
+    </div>
+  );
+}
+
+/** 원본(Notion·Obsidian·PDF 등)으로 바로 가는 작은 유리 버튼 */
+export function OpenOriginal({ link, className = "" }: { link: OriginalLink; className?: string }) {
+  return (
+    <a
+      href={link.href}
+      {...(link.newTab ? { target: "_blank", rel: "noreferrer" } : {})}
+      title={`${link.label}에서 원본 열기`}
+      className={`glass-btn inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium text-foreground ${className}`}
+    >
+      {link.label}
+      <ExternalLink className="size-3" aria-hidden />
+    </a>
   );
 }

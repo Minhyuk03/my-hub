@@ -25,13 +25,13 @@ export function FolderTree({ sources, nodes, current, open: initialOpen }: { sou
     return (
       <li>
         <div
-          className={`flex items-center gap-1 rounded-sm pr-1 text-sm ${current === id ? "bg-primary/10 text-foreground" : "text-foreground/80 hover:bg-muted"}`}
+          className={`flex items-center gap-1 rounded-item pr-1 text-sm ${current === id ? "bg-primary/10 text-foreground" : "text-foreground/80 hover:bg-muted"}`}
           style={{ paddingLeft: depth * 12 }}
         >
           <button
             type="button"
             onClick={() => toggle(id)}
-            className={`flex size-6 shrink-0 items-center justify-center rounded-sm hover:bg-muted ${kids.length ? "" : "invisible"}`}
+            className={`flex size-6 shrink-0 items-center justify-center rounded-item hover:bg-muted ${kids.length ? "" : "invisible"}`}
             aria-label={isOpen ? "접기" : "펼치기"}
             aria-expanded={isOpen}
           >

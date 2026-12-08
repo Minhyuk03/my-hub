@@ -219,6 +219,15 @@ function folderIdFor(db: Db, dir: string): number | null {
   return db.select({ id: folders.id }).from(folders).where(eq(folders.path, dir)).get()?.id ?? null;
 }
 
+/** 바뀌지 않은 파일이라도 폴더 연결이 비어 있으면 채운다 (폴더 기록보다 파일을 먼저 본 경우 폴더 화면·폴더 개수에서 빠지지 않게) */
+function fillFolder(db: Db, it: Item): Item {
+  if (it.folderId != null) return it;
+  const folderId = folderIdFor(db, path.dirname(it.path));
+  if (folderId == null) return it;
+  db.update(items).set({ folderId }).where(eq(items.id, it.id)).run();
+  return { ...it, folderId };
+}
+
 /**
  * 파일 하나를 확인해 items 에 반영한다. (전체 스캔, 변경 감지, 재시도에서 공통 사용)
  */
@@ -239,7 +248,7 @@ export async function processFile(
   // 이미 본문을 색인한 파일을 macOS 가 iCloud 로 내려보낸 경우: 내용은 그대로이므로 색인을 유지한다
   if (dataless && existing && existing.state === "ok" && existing.modifiedAt === mtime && existing.size === st.size) {
     if (jobId) db.update(items).set({ seenScanId: jobId }).where(eq(items.id, existing.id)).run();
-    return existing;
+    return fillFolder(db, existing);
   }
 
   // 소스에서 "텍스트 파일 내려받기"를 켰으면 작은 텍스트 파일은 iCloud 에서 받아 본문까지 색인한다
@@ -260,7 +269,7 @@ export async function processFile(
     !(existing.noContentReason === "unsupported" && isExtractable(ext))
   ) {
     if (jobId) db.update(items).set({ seenScanId: jobId }).where(eq(items.id, existing.id)).run();
-    return existing;
+    return fillFolder(db, existing);
   }
 
   // 새 경로면: 같은 inode의 항목이 원래 경로에 없을 때 이동으로 처리한다
